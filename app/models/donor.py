@@ -1,10 +1,18 @@
 from datetime import date, datetime
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Date, DateTime, Numeric, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.models.agreement import Agreement
+    from app.models.churn_result import ChurnResult
+    from app.models.donation import Donation
+    from app.models.interaction import Interaction
+    from app.models.workflow_case import WorkflowCase
 
 
 class Donor(Base):
