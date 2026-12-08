@@ -10,9 +10,7 @@ class Recommendation(Base):
     __tablename__ = "recommendations"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    case_id: Mapped[int] = mapped_column(
-        ForeignKey("workflow_cases.id"), index=True
-    )
+    case_id: Mapped[int] = mapped_column(ForeignKey("workflow_cases.id"), index=True)
     recommendation_text: Mapped[str] = mapped_column(Text, nullable=False)
     status: Mapped[str] = mapped_column(
         String(50), default="pending_review", nullable=False
