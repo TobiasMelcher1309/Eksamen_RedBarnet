@@ -1,5 +1,4 @@
-
-# Environment variables
+# Secrets and local environment
 .env
 .env.*
 !.env.example
@@ -11,19 +10,15 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+.coverage
+htmlcov/
+coverage.xml
 
-# IDE
+# IDE / OS
 .vscode/
 .idea/
-
-# System
 .DS_Store
 Thumbs.db
 
 # Logs
 *.log
-
-# Coverage
-htmlcov/
-.coverage
-coverage.xml
