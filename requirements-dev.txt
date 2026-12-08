@@ -3,5 +3,5 @@
 pytest
 pytest-cov
 httpx
-ruff
+ruff==0.17.6
 pip-audit
