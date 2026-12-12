@@ -1,0 +1,201 @@
+﻿external_id,interaction_type,description,occurred_at,channel
+RB-0002,email_open,Kontakt vedrørende donation,2026-02-04 12:00:00,phone
+RB-0002,address_update,Kontakt vedrørende donation,2025-08-05 18:00:00,web
+RB-0003,payment_reminder,Generel donorservice,2026-02-14 14:00:00,email
+RB-0004,complaint,Generel donorservice,2026-03-04 10:00:00,letter
+RB-0004,payment_reminder,Tak for støtten,2026-10-09 08:00:00,phone
+RB-0005,email_open,Opfølgning på betaling,2026-03-25 10:00:00,letter
+RB-0005,complaint,Kontakt vedrørende donation,2026-06-19 16:00:00,web
+RB-0005,address_update,Generel donorservice,2025-12-04 12:00:00,phone
+RB-0005,thank_you,Opfølgning på betaling,2026-04-26 16:00:00,web
+RB-0006,payment_reminder,Generel donorservice,2026-05-30 13:00:00,email
+RB-0006,phone_call,Opfølgning på betaling,2026-01-28 09:00:00,phone
+RB-0006,thank_you,Kontakt vedrørende donation,2025-11-23 09:00:00,email
+RB-0006,payment_reminder,Opfølgning på betaling,2026-04-27 10:00:00,email
+RB-0007,address_update,Tak for støtten,2026-03-14 14:00:00,phone
+RB-0008,thank_you,Opfølgning på betaling,2026-09-21 09:00:00,web
+RB-0008,payment_reminder,Opfølgning på betaling,2026-01-17 14:00:00,letter
+RB-0008,phone_call,Generel donorservice,2025-10-04 12:00:00,letter
+RB-0008,thank_you,Opfølgning på betaling,2026-10-17 11:00:00,web
+RB-0009,email_open,Opfølgning på betaling,2026-06-07 10:00:00,web
+RB-0009,phone_call,Tak for støtten,2025-11-23 14:00:00,phone
+RB-0009,complaint,Opfølgning på betaling,2025-11-03 16:00:00,phone
+RB-0009,complaint,Opfølgning på betaling,2026-08-01 15:00:00,email
+RB-0012,complaint,Tak for støtten,2026-10-05 16:00:00,email
+RB-0013,payment_reminder,Generel donorservice,2026-11-14 10:00:00,email
+RB-0013,thank_you,Generel donorservice,2025-11-24 09:00:00,web
+RB-0014,complaint,Generel donorservice,2025-12-02 09:00:00,web
+RB-0014,complaint,Tak for støtten,2026-01-04 12:00:00,letter
+RB-0014,email_open,Kontakt vedrørende donation,2026-11-06 09:00:00,letter
+RB-0015,complaint,Kontakt vedrørende donation,2026-02-06 12:00:00,phone
+RB-0015,thank_you,Tak for støtten,2026-09-22 18:00:00,email
+RB-0016,complaint,Opfølgning på betaling,2026-09-21 13:00:00,email
+RB-0016,phone_call,Tak for støtten,2025-09-14 08:00:00,email
+RB-0017,payment_reminder,Generel donorservice,2026-10-15 12:00:00,web
+RB-0017,thank_you,Kontakt vedrørende donation,2026-11-17 11:00:00,email
+RB-0017,phone_call,Tak for støtten,2026-08-28 12:00:00,web
+RB-0018,email_open,Opfølgning på betaling,2026-10-13 14:00:00,phone
+RB-0018,thank_you,Opfølgning på betaling,2025-10-26 17:00:00,email
+RB-0019,thank_you,Opfølgning på betaling,2025-11-16 17:00:00,web
+RB-0019,email_open,Generel donorservice,2026-09-24 15:00:00,letter
+RB-0019,complaint,Kontakt vedrørende donation,2026-01-21 12:00:00,web
+RB-0019,complaint,Generel donorservice,2026-03-26 09:00:00,letter
+RB-0020,thank_you,Tak for støtten,2026-03-02 08:00:00,web
+RB-0020,address_update,Tak for støtten,2026-02-04 15:00:00,email
+RB-0020,complaint,Kontakt vedrørende donation,2026-04-24 09:00:00,phone
+RB-0020,payment_reminder,Generel donorservice,2026-11-20 11:00:00,letter
+RB-0021,complaint,Generel donorservice,2026-09-09 11:00:00,phone
+RB-0021,phone_call,Kontakt vedrørende donation,2026-08-17 10:00:00,web
+RB-0028,address_update,Tak for støtten,2026-10-31 14:00:00,web
+RB-0028,email_open,Opfølgning på betaling,2026-06-29 09:00:00,web
+RB-0028,address_update,Generel donorservice,2026-07-07 15:00:00,phone
+RB-0030,payment_reminder,Generel donorservice,2026-01-31 12:00:00,phone
+RB-0031,payment_reminder,Tak for støtten,2025-10-01 10:00:00,web
+RB-0031,email_open,Tak for støtten,2026-03-25 11:00:00,phone
+RB-0032,address_update,Tak for støtten,2026-06-17 10:00:00,phone
+RB-0032,email_open,Kontakt vedrørende donation,2026-05-03 16:00:00,phone
+RB-0032,phone_call,Opfølgning på betaling,2026-07-08 10:00:00,phone
+RB-0032,complaint,Kontakt vedrørende donation,2026-06-16 16:00:00,web
+RB-0033,thank_you,Kontakt vedrørende donation,2025-11-13 17:00:00,letter
+RB-0034,phone_call,Opfølgning på betaling,2026-05-10 11:00:00,web
+RB-0034,thank_you,Generel donorservice,2026-09-04 10:00:00,letter
+RB-0034,thank_you,Kontakt vedrørende donation,2025-09-16 12:00:00,email
+RB-0034,address_update,Generel donorservice,2025-08-14 14:00:00,phone
+RB-0035,complaint,Opfølgning på betaling,2026-02-26 11:00:00,email
+RB-0035,thank_you,Opfølgning på betaling,2026-05-27 16:00:00,email
+RB-0035,thank_you,Opfølgning på betaling,2026-10-06 09:00:00,web
+RB-0035,phone_call,Tak for støtten,2026-02-28 13:00:00,letter
+RB-0036,phone_call,Kontakt vedrørende donation,2025-10-16 18:00:00,email
+RB-0037,complaint,Opfølgning på betaling,2025-08-30 16:00:00,web
+RB-0037,phone_call,Tak for støtten,2026-02-01 15:00:00,web
+RB-0037,phone_call,Opfølgning på betaling,2026-02-28 12:00:00,web
+RB-0038,payment_reminder,Generel donorservice,2026-01-09 12:00:00,phone
+RB-0038,complaint,Opfølgning på betaling,2026-08-29 16:00:00,phone
+RB-0038,payment_reminder,Tak for støtten,2026-10-16 17:00:00,phone
+RB-0040,email_open,Generel donorservice,2025-09-15 10:00:00,letter
+RB-0040,email_open,Kontakt vedrørende donation,2026-09-06 12:00:00,web
+RB-0040,email_open,Opfølgning på betaling,2026-02-23 17:00:00,web
+RB-0041,complaint,Opfølgning på betaling,2026-04-26 12:00:00,email
+RB-0042,address_update,Tak for støtten,2025-08-30 15:00:00,phone
+RB-0042,email_open,Generel donorservice,2025-12-27 17:00:00,web
+RB-0042,email_open,Kontakt vedrørende donation,2026-11-01 17:00:00,phone
+RB-0042,phone_call,Tak for støtten,2026-02-20 16:00:00,web
+RB-0043,thank_you,Kontakt vedrørende donation,2026-04-25 14:00:00,phone
+RB-0043,email_open,Tak for støtten,2026-01-10 13:00:00,letter
+RB-0043,payment_reminder,Tak for støtten,2026-03-15 10:00:00,email
+RB-0044,payment_reminder,Kontakt vedrørende donation,2026-07-22 11:00:00,email
+RB-0045,email_open,Opfølgning på betaling,2026-03-01 15:00:00,letter
+RB-0045,complaint,Generel donorservice,2025-11-03 16:00:00,letter
+RB-0045,thank_you,Tak for støtten,2026-09-25 12:00:00,letter
+RB-0046,email_open,Opfølgning på betaling,2025-12-05 11:00:00,letter
+RB-0046,address_update,Kontakt vedrørende donation,2025-12-31 17:00:00,email
+RB-0046,payment_reminder,Tak for støtten,2026-09-05 17:00:00,letter
+RB-0046,complaint,Kontakt vedrørende donation,2026-08-26 13:00:00,phone
+RB-0048,address_update,Kontakt vedrørende donation,2026-04-04 10:00:00,email
+RB-0048,payment_reminder,Kontakt vedrørende donation,2025-10-07 09:00:00,email
+RB-0048,payment_reminder,Tak for støtten,2026-05-13 10:00:00,email
+RB-0048,email_open,Tak for støtten,2025-12-13 10:00:00,letter
+RB-0049,thank_you,Tak for støtten,2025-08-06 14:00:00,phone
+RB-0049,email_open,Kontakt vedrørende donation,2026-07-10 18:00:00,email
+RB-0050,phone_call,Generel donorservice,2026-09-18 17:00:00,web
+RB-0050,payment_reminder,Kontakt vedrørende donation,2026-05-28 10:00:00,web
+RB-0052,email_open,Kontakt vedrørende donation,2026-06-09 09:00:00,web
+RB-0052,complaint,Kontakt vedrørende donation,2026-04-27 13:00:00,phone
+RB-0054,thank_you,Tak for støtten,2025-12-06 18:00:00,letter
+RB-0055,payment_reminder,Tak for støtten,2026-06-29 17:00:00,letter
+RB-0055,thank_you,Opfølgning på betaling,2026-07-03 10:00:00,web
+RB-0056,address_update,Kontakt vedrørende donation,2026-03-26 14:00:00,web
+RB-0056,address_update,Kontakt vedrørende donation,2025-12-16 16:00:00,email
+RB-0056,payment_reminder,Opfølgning på betaling,2025-11-12 11:00:00,phone
+RB-0056,email_open,Generel donorservice,2026-01-13 17:00:00,web
+RB-0057,complaint,Kontakt vedrørende donation,2026-06-30 09:00:00,email
+RB-0057,payment_reminder,Kontakt vedrørende donation,2026-11-29 13:00:00,phone
+RB-0057,address_update,Tak for støtten,2025-08-21 11:00:00,phone
+RB-0058,complaint,Tak for støtten,2026-09-06 13:00:00,letter
+RB-0058,payment_reminder,Generel donorservice,2026-10-13 12:00:00,web
+RB-0058,address_update,Generel donorservice,2026-02-08 14:00:00,email
+RB-0058,thank_you,Tak for støtten,2026-06-15 13:00:00,web
+RB-0059,thank_you,Generel donorservice,2026-10-01 17:00:00,phone
+RB-0059,address_update,Tak for støtten,2026-04-05 18:00:00,phone
+RB-0059,phone_call,Tak for støtten,2026-04-04 12:00:00,web
+RB-0059,address_update,Kontakt vedrørende donation,2025-10-05 15:00:00,web
+RB-0060,thank_you,Tak for støtten,2026-05-12 15:00:00,email
+RB-0060,phone_call,Opfølgning på betaling,2026-02-24 08:00:00,email
+RB-0060,address_update,Opfølgning på betaling,2026-07-23 11:00:00,phone
+RB-0061,address_update,Opfølgning på betaling,2025-10-24 08:00:00,web
+RB-0063,complaint,Opfølgning på betaling,2026-10-24 18:00:00,email
+RB-0063,payment_reminder,Tak for støtten,2026-06-03 18:00:00,email
+RB-0064,phone_call,Tak for støtten,2026-10-01 14:00:00,email
+RB-0064,email_open,Tak for støtten,2026-03-14 17:00:00,letter
+RB-0066,complaint,Tak for støtten,2026-11-06 08:00:00,email
+RB-0066,thank_you,Opfølgning på betaling,2025-08-25 08:00:00,letter
+RB-0066,email_open,Tak for støtten,2026-05-08 14:00:00,web
+RB-0066,email_open,Tak for støtten,2026-10-29 12:00:00,phone
+RB-0067,complaint,Kontakt vedrørende donation,2026-04-21 16:00:00,letter
+RB-0067,phone_call,Opfølgning på betaling,2025-09-27 17:00:00,phone
+RB-0067,address_update,Kontakt vedrørende donation,2026-08-02 09:00:00,phone
+RB-0068,complaint,Generel donorservice,2026-08-08 15:00:00,phone
+RB-0068,phone_call,Tak for støtten,2025-11-30 16:00:00,email
+RB-0068,email_open,Tak for støtten,2025-08-20 14:00:00,web
+RB-0068,complaint,Kontakt vedrørende donation,2026-01-19 08:00:00,letter
+RB-0069,complaint,Generel donorservice,2026-07-14 12:00:00,web
+RB-0070,phone_call,Kontakt vedrørende donation,2025-10-09 13:00:00,phone
+RB-0072,thank_you,Generel donorservice,2026-03-31 08:00:00,phone
+RB-0072,phone_call,Opfølgning på betaling,2026-06-12 11:00:00,web
+RB-0072,email_open,Tak for støtten,2026-04-26 10:00:00,web
+RB-0073,email_open,Tak for støtten,2026-08-13 10:00:00,phone
+RB-0073,payment_reminder,Kontakt vedrørende donation,2026-07-27 16:00:00,phone
+RB-0073,complaint,Tak for støtten,2026-02-19 14:00:00,phone
+RB-0073,complaint,Opfølgning på betaling,2026-08-11 17:00:00,email
+RB-0075,payment_reminder,Opfølgning på betaling,2026-09-12 16:00:00,phone
+RB-0075,phone_call,Generel donorservice,2026-01-04 17:00:00,web
+RB-0076,complaint,Opfølgning på betaling,2026-08-05 09:00:00,email
+RB-0077,email_open,Generel donorservice,2026-03-06 14:00:00,phone
+RB-0077,email_open,Kontakt vedrørende donation,2026-09-18 15:00:00,web
+RB-0079,thank_you,Generel donorservice,2025-11-04 14:00:00,web
+RB-0079,address_update,Generel donorservice,2026-10-25 18:00:00,phone
+RB-0080,payment_reminder,Kontakt vedrørende donation,2026-10-31 14:00:00,phone
+RB-0080,phone_call,Tak for støtten,2026-10-10 15:00:00,phone
+RB-0081,thank_you,Kontakt vedrørende donation,2026-02-13 16:00:00,letter
+RB-0081,address_update,Kontakt vedrørende donation,2026-09-25 10:00:00,email
+RB-0081,complaint,Opfølgning på betaling,2026-02-25 09:00:00,letter
+RB-0081,payment_reminder,Generel donorservice,2026-07-28 14:00:00,letter
+RB-0082,payment_reminder,Tak for støtten,2025-09-11 13:00:00,email
+RB-0082,complaint,Opfølgning på betaling,2025-11-24 15:00:00,email
+RB-0082,complaint,Opfølgning på betaling,2026-06-21 12:00:00,letter
+RB-0083,payment_reminder,Generel donorservice,2026-08-24 14:00:00,web
+RB-0083,address_update,Tak for støtten,2025-10-16 08:00:00,email
+RB-0083,thank_you,Tak for støtten,2026-07-04 16:00:00,email
+RB-0085,payment_reminder,Kontakt vedrørende donation,2026-09-18 12:00:00,web
+RB-0085,email_open,Tak for støtten,2026-11-26 14:00:00,phone
+RB-0086,complaint,Generel donorservice,2026-08-21 15:00:00,email
+RB-0086,payment_reminder,Opfølgning på betaling,2026-12-07 16:00:00,web
+RB-0087,thank_you,Generel donorservice,2025-09-02 14:00:00,email
+RB-0087,phone_call,Opfølgning på betaling,2026-02-15 17:00:00,phone
+RB-0088,email_open,Tak for støtten,2026-07-11 14:00:00,phone
+RB-0088,thank_you,Generel donorservice,2026-08-30 13:00:00,phone
+RB-0088,email_open,Generel donorservice,2026-07-02 10:00:00,web
+RB-0088,complaint,Kontakt vedrørende donation,2026-01-21 10:00:00,email
+RB-0090,phone_call,Generel donorservice,2026-06-10 11:00:00,email
+RB-0090,payment_reminder,Tak for støtten,2026-08-16 11:00:00,phone
+RB-0090,address_update,Tak for støtten,2025-11-30 08:00:00,email
+RB-0092,email_open,Kontakt vedrørende donation,2026-07-28 15:00:00,phone
+RB-0092,complaint,Opfølgning på betaling,2025-09-19 08:00:00,web
+RB-0093,thank_you,Generel donorservice,2025-08-31 17:00:00,phone
+RB-0093,complaint,Kontakt vedrørende donation,2026-02-01 14:00:00,phone
+RB-0093,email_open,Generel donorservice,2026-04-07 15:00:00,letter
+RB-0094,email_open,Generel donorservice,2026-03-18 17:00:00,phone
+RB-0094,payment_reminder,Generel donorservice,2026-04-08 13:00:00,phone
+RB-0094,address_update,Kontakt vedrørende donation,2025-10-07 16:00:00,email
+RB-0094,address_update,Generel donorservice,2026-01-15 10:00:00,letter
+RB-0095,thank_you,Generel donorservice,2026-04-25 09:00:00,web
+RB-0095,payment_reminder,Kontakt vedrørende donation,2026-10-11 15:00:00,email
+RB-0095,email_open,Kontakt vedrørende donation,2026-05-18 14:00:00,email
+RB-0095,address_update,Opfølgning på betaling,2025-10-31 17:00:00,phone
+RB-0097,address_update,Opfølgning på betaling,2026-10-01 14:00:00,web
+RB-0098,email_open,Opfølgning på betaling,2026-08-28 16:00:00,letter
+RB-0098,payment_reminder,Tak for støtten,2026-10-19 17:00:00,letter
+RB-0099,payment_reminder,Kontakt vedrørende donation,2026-04-25 10:00:00,phone
+RB-0099,payment_reminder,Kontakt vedrørende donation,2025-08-05 10:00:00,letter
+RB-0100,email_open,Tak for støtten,2026-04-16 10:00:00,web
+RB-0100,payment_reminder,Opfølgning på betaling,2026-02-08 08:00:00,letter

@@ -1,0 +1,597 @@
+﻿external_id,amount,donation_date,donation_type,campaign
+RB-0001,100.00,2026-07-14,regular,Akut hjælp
+RB-0001,150.00,2026-08-13,regular,Nødhjælp
+RB-0001,250.00,2026-07-05,regular,Børns rettigheder
+RB-0002,150.00,2025-10-29,one_time,Akut hjælp
+RB-0002,125.00,2026-01-31,one_time,Akut hjælp
+RB-0002,150.00,2025-11-16,one_time,Akut hjælp
+RB-0002,150.00,2026-02-22,regular,Akut hjælp
+RB-0003,250.00,2026-04-26,regular,Akut hjælp
+RB-0003,200.00,2026-04-26,one_time,Uddannelse
+RB-0004,125.00,2026-08-13,one_time,Uddannelse
+RB-0004,250.00,2026-10-15,regular,Uddannelse
+RB-0004,200.00,2026-07-28,one_time,Uddannelse
+RB-0004,250.00,2026-07-31,regular,Akut hjælp
+RB-0004,100.00,2026-10-19,one_time,Uddannelse
+RB-0004,250.00,2026-10-12,one_time,Børns rettigheder
+RB-0004,125.00,2026-06-25,one_time,Børns rettigheder
+RB-0004,150.00,2026-09-23,one_time,Akut hjælp
+RB-0004,250.00,2026-07-20,regular,Nødhjælp
+RB-0005,50.00,2026-10-01,one_time,Børns rettigheder
+RB-0005,250.00,2026-11-12,regular,Akut hjælp
+RB-0005,200.00,2026-11-25,regular,Akut hjælp
+RB-0005,150.00,2026-11-03,one_time,Akut hjælp
+RB-0005,125.00,2026-10-10,regular,Akut hjælp
+RB-0005,75.00,2026-10-01,one_time,Nødhjælp
+RB-0006,125.00,2026-04-25,one_time,Uddannelse
+RB-0006,200.00,2026-07-25,regular,Akut hjælp
+RB-0006,250.00,2026-07-14,one_time,Børns rettigheder
+RB-0006,200.00,2026-06-22,one_time,Akut hjælp
+RB-0006,200.00,2026-06-05,regular,Akut hjælp
+RB-0006,75.00,2026-09-02,one_time,Børns rettigheder
+RB-0006,50.00,2026-05-22,one_time,Børns rettigheder
+RB-0006,125.00,2026-08-06,regular,Børns rettigheder
+RB-0006,250.00,2026-05-14,one_time,Uddannelse
+RB-0006,200.00,2026-06-02,regular,Uddannelse
+RB-0007,250.00,2025-10-20,regular,Uddannelse
+RB-0007,100.00,2025-10-03,one_time,Nødhjælp
+RB-0008,150.00,2026-10-31,one_time,Nødhjælp
+RB-0008,150.00,2026-03-31,regular,Nødhjælp
+RB-0008,200.00,2026-04-18,one_time,Akut hjælp
+RB-0008,200.00,2026-08-02,regular,Akut hjælp
+RB-0009,250.00,2026-11-05,one_time,Uddannelse
+RB-0009,150.00,2026-11-08,regular,Akut hjælp
+RB-0009,250.00,2026-08-29,regular,Uddannelse
+RB-0009,200.00,2026-09-15,regular,Uddannelse
+RB-0009,200.00,2026-10-06,regular,Børns rettigheder
+RB-0009,250.00,2026-08-23,one_time,Børns rettigheder
+RB-0010,75.00,2026-12-01,regular,Akut hjælp
+RB-0010,50.00,2026-10-25,one_time,Børns rettigheder
+RB-0010,150.00,2026-11-07,regular,Akut hjælp
+RB-0010,200.00,2026-10-24,one_time,Akut hjælp
+RB-0010,50.00,2026-10-24,regular,Akut hjælp
+RB-0010,150.00,2026-12-07,one_time,Nødhjælp
+RB-0010,200.00,2026-12-02,one_time,Uddannelse
+RB-0010,50.00,2026-10-19,regular,Børns rettigheder
+RB-0010,100.00,2026-12-06,one_time,Børns rettigheder
+RB-0011,75.00,2026-04-27,one_time,Akut hjælp
+RB-0011,200.00,2026-06-09,one_time,Nødhjælp
+RB-0011,200.00,2026-05-28,regular,Akut hjælp
+RB-0011,100.00,2026-05-30,regular,Uddannelse
+RB-0011,125.00,2026-07-18,one_time,Nødhjælp
+RB-0012,200.00,2025-06-30,one_time,Børns rettigheder
+RB-0012,100.00,2025-09-13,regular,Børns rettigheder
+RB-0012,50.00,2025-08-15,regular,Børns rettigheder
+RB-0012,250.00,2026-03-10,one_time,Nødhjælp
+RB-0012,250.00,2026-01-30,regular,Børns rettigheder
+RB-0012,150.00,2025-03-09,regular,Nødhjælp
+RB-0012,100.00,2025-12-06,regular,Børns rettigheder
+RB-0013,50.00,2026-10-04,one_time,Nødhjælp
+RB-0013,100.00,2026-02-12,regular,Nødhjælp
+RB-0014,125.00,2026-10-14,regular,Børns rettigheder
+RB-0014,100.00,2026-06-30,one_time,Børns rettigheder
+RB-0014,125.00,2026-10-26,one_time,Akut hjælp
+RB-0014,125.00,2026-10-14,one_time,Børns rettigheder
+RB-0014,100.00,2026-10-21,regular,Børns rettigheder
+RB-0014,100.00,2026-10-09,one_time,Akut hjælp
+RB-0014,100.00,2026-06-28,one_time,Akut hjælp
+RB-0014,250.00,2026-10-16,regular,Nødhjælp
+RB-0014,125.00,2026-07-23,regular,Akut hjælp
+RB-0014,250.00,2026-08-16,one_time,Akut hjælp
+RB-0015,250.00,2026-10-24,regular,Børns rettigheder
+RB-0015,200.00,2026-10-29,regular,Akut hjælp
+RB-0015,250.00,2026-10-26,one_time,Børns rettigheder
+RB-0016,100.00,2026-04-22,regular,Uddannelse
+RB-0016,75.00,2026-04-18,one_time,Børns rettigheder
+RB-0016,50.00,2026-07-05,regular,Uddannelse
+RB-0016,100.00,2026-06-24,one_time,Børns rettigheder
+RB-0016,250.00,2026-07-27,regular,Akut hjælp
+RB-0016,75.00,2026-08-25,regular,Børns rettigheder
+RB-0016,75.00,2026-04-29,one_time,Akut hjælp
+RB-0017,125.00,2025-11-16,one_time,Akut hjælp
+RB-0017,125.00,2025-05-29,one_time,Uddannelse
+RB-0017,250.00,2025-12-15,regular,Uddannelse
+RB-0018,50.00,2026-06-26,regular,Akut hjælp
+RB-0018,125.00,2025-11-23,regular,Nødhjælp
+RB-0018,150.00,2026-05-30,regular,Uddannelse
+RB-0018,125.00,2026-11-04,regular,Akut hjælp
+RB-0018,125.00,2026-12-01,regular,Uddannelse
+RB-0018,125.00,2026-02-19,one_time,Akut hjælp
+RB-0019,75.00,2026-10-14,one_time,Akut hjælp
+RB-0019,50.00,2026-06-29,one_time,Uddannelse
+RB-0019,75.00,2026-08-16,one_time,Nødhjælp
+RB-0019,150.00,2026-10-22,regular,Nødhjælp
+RB-0019,100.00,2026-08-13,regular,Nødhjælp
+RB-0019,75.00,2026-10-15,one_time,Nødhjælp
+RB-0019,150.00,2026-09-27,regular,Børns rettigheder
+RB-0019,250.00,2026-09-26,one_time,Akut hjælp
+RB-0020,100.00,2026-12-03,one_time,Børns rettigheder
+RB-0020,150.00,2026-11-29,one_time,Akut hjælp
+RB-0021,150.00,2026-05-01,regular,Uddannelse
+RB-0021,100.00,2026-06-08,one_time,Akut hjælp
+RB-0021,200.00,2026-06-17,regular,Uddannelse
+RB-0021,100.00,2026-08-26,regular,Akut hjælp
+RB-0021,100.00,2026-07-01,regular,Uddannelse
+RB-0021,150.00,2026-08-22,regular,Uddannelse
+RB-0021,200.00,2026-06-24,one_time,Nødhjælp
+RB-0021,100.00,2026-08-21,one_time,Uddannelse
+RB-0021,200.00,2026-08-10,regular,Akut hjælp
+RB-0021,100.00,2026-05-04,regular,Uddannelse
+RB-0022,250.00,2025-07-19,regular,Uddannelse
+RB-0022,150.00,2025-03-08,regular,Akut hjælp
+RB-0022,75.00,2026-01-16,regular,Nødhjælp
+RB-0023,200.00,2026-06-07,regular,Akut hjælp
+RB-0023,100.00,2026-02-01,one_time,Nødhjælp
+RB-0023,75.00,2026-03-12,one_time,Akut hjælp
+RB-0023,100.00,2026-09-02,one_time,Akut hjælp
+RB-0023,100.00,2025-11-12,one_time,Akut hjælp
+RB-0023,250.00,2026-09-19,regular,Nødhjælp
+RB-0023,50.00,2026-08-04,one_time,Uddannelse
+RB-0023,50.00,2026-03-02,regular,Uddannelse
+RB-0024,125.00,2026-09-02,regular,Akut hjælp
+RB-0024,75.00,2026-10-18,one_time,Uddannelse
+RB-0024,125.00,2026-11-04,regular,Akut hjælp
+RB-0024,100.00,2026-07-05,regular,Akut hjælp
+RB-0025,50.00,2026-11-12,one_time,Børns rettigheder
+RB-0025,250.00,2026-10-29,regular,Nødhjælp
+RB-0025,100.00,2026-12-06,one_time,Nødhjælp
+RB-0025,125.00,2026-10-11,regular,Børns rettigheder
+RB-0025,100.00,2026-12-08,regular,Nødhjælp
+RB-0025,200.00,2026-10-01,one_time,Børns rettigheder
+RB-0025,75.00,2026-11-04,one_time,Børns rettigheder
+RB-0026,200.00,2026-05-27,one_time,Børns rettigheder
+RB-0026,250.00,2026-08-14,one_time,Børns rettigheder
+RB-0026,150.00,2026-05-03,regular,Nødhjælp
+RB-0026,125.00,2026-06-29,regular,Uddannelse
+RB-0026,150.00,2026-07-12,one_time,Nødhjælp
+RB-0027,50.00,2025-10-02,regular,Akut hjælp
+RB-0027,50.00,2025-08-07,one_time,Uddannelse
+RB-0027,200.00,2025-11-26,regular,Uddannelse
+RB-0027,100.00,2026-03-01,regular,Børns rettigheder
+RB-0027,150.00,2025-03-05,one_time,Nødhjælp
+RB-0027,100.00,2026-03-13,one_time,Nødhjælp
+RB-0027,200.00,2025-03-02,one_time,Akut hjælp
+RB-0027,75.00,2025-05-16,regular,Børns rettigheder
+RB-0027,250.00,2025-04-03,one_time,Børns rettigheder
+RB-0027,75.00,2025-11-05,regular,Nødhjælp
+RB-0028,150.00,2026-07-05,one_time,Akut hjælp
+RB-0028,50.00,2026-08-03,regular,Uddannelse
+RB-0028,250.00,2026-06-11,regular,Uddannelse
+RB-0028,50.00,2026-07-24,one_time,Akut hjælp
+RB-0028,200.00,2026-05-20,one_time,Akut hjælp
+RB-0028,75.00,2026-06-20,one_time,Akut hjælp
+RB-0028,250.00,2026-06-05,one_time,Børns rettigheder
+RB-0029,125.00,2026-08-13,regular,Uddannelse
+RB-0029,100.00,2026-07-22,regular,Børns rettigheder
+RB-0029,100.00,2026-07-30,regular,Børns rettigheder
+RB-0029,250.00,2026-10-05,one_time,Børns rettigheder
+RB-0029,50.00,2026-10-09,regular,Uddannelse
+RB-0029,125.00,2026-08-10,regular,Nødhjælp
+RB-0029,100.00,2026-07-18,one_time,Akut hjælp
+RB-0029,150.00,2026-10-22,regular,Uddannelse
+RB-0029,100.00,2026-08-01,one_time,Nødhjælp
+RB-0030,125.00,2026-11-17,one_time,Børns rettigheder
+RB-0030,250.00,2026-11-07,one_time,Akut hjælp
+RB-0031,250.00,2026-08-08,regular,Akut hjælp
+RB-0031,200.00,2026-07-29,one_time,Børns rettigheder
+RB-0031,200.00,2026-06-22,one_time,Børns rettigheder
+RB-0032,50.00,2025-07-26,one_time,Uddannelse
+RB-0032,250.00,2025-08-08,regular,Børns rettigheder
+RB-0032,100.00,2026-03-02,one_time,Akut hjælp
+RB-0032,125.00,2025-07-09,one_time,Børns rettigheder
+RB-0032,100.00,2026-01-30,regular,Akut hjælp
+RB-0033,150.00,2026-01-19,one_time,Nødhjælp
+RB-0033,100.00,2026-01-24,regular,Nødhjælp
+RB-0033,150.00,2026-02-10,regular,Nødhjælp
+RB-0033,150.00,2026-01-07,one_time,Børns rettigheder
+RB-0033,50.00,2026-11-26,regular,Uddannelse
+RB-0034,200.00,2026-08-28,one_time,Akut hjælp
+RB-0034,250.00,2026-09-09,one_time,Uddannelse
+RB-0034,50.00,2026-07-17,regular,Nødhjælp
+RB-0034,125.00,2026-07-21,one_time,Akut hjælp
+RB-0034,100.00,2026-09-19,regular,Uddannelse
+RB-0034,200.00,2026-08-21,one_time,Akut hjælp
+RB-0034,250.00,2026-10-08,one_time,Børns rettigheder
+RB-0034,75.00,2026-08-21,one_time,Børns rettigheder
+RB-0034,125.00,2026-09-03,regular,Nødhjælp
+RB-0034,50.00,2026-10-17,one_time,Akut hjælp
+RB-0035,50.00,2026-10-26,regular,Uddannelse
+RB-0035,150.00,2026-10-08,one_time,Uddannelse
+RB-0035,50.00,2026-10-03,regular,Akut hjælp
+RB-0035,100.00,2026-11-23,one_time,Akut hjælp
+RB-0035,50.00,2026-10-25,one_time,Børns rettigheder
+RB-0036,50.00,2026-09-01,regular,Nødhjælp
+RB-0036,250.00,2026-06-18,one_time,Akut hjælp
+RB-0036,150.00,2026-08-04,regular,Uddannelse
+RB-0036,75.00,2026-06-22,one_time,Uddannelse
+RB-0036,150.00,2026-06-17,one_time,Uddannelse
+RB-0036,250.00,2026-05-13,regular,Uddannelse
+RB-0036,200.00,2026-06-19,regular,Akut hjælp
+RB-0036,100.00,2026-04-15,regular,Akut hjælp
+RB-0036,200.00,2026-07-06,regular,Børns rettigheder
+RB-0036,125.00,2026-04-15,regular,Akut hjælp
+RB-0037,125.00,2026-03-26,one_time,Akut hjælp
+RB-0037,125.00,2026-01-17,regular,Akut hjælp
+RB-0037,250.00,2025-09-11,one_time,Børns rettigheder
+RB-0037,75.00,2025-09-11,regular,Uddannelse
+RB-0037,125.00,2025-09-11,one_time,Uddannelse
+RB-0038,200.00,2025-12-22,one_time,Uddannelse
+RB-0038,100.00,2026-04-09,one_time,Uddannelse
+RB-0038,150.00,2026-10-09,one_time,Akut hjælp
+RB-0038,250.00,2026-06-17,regular,Uddannelse
+RB-0038,100.00,2026-11-19,regular,Uddannelse
+RB-0039,75.00,2026-06-28,regular,Børns rettigheder
+RB-0039,125.00,2026-10-16,one_time,Akut hjælp
+RB-0040,150.00,2026-12-10,regular,Akut hjælp
+RB-0040,125.00,2026-10-11,regular,Uddannelse
+RB-0040,100.00,2026-10-30,regular,Børns rettigheder
+RB-0040,150.00,2026-11-11,regular,Nødhjælp
+RB-0041,150.00,2026-04-25,one_time,Nødhjælp
+RB-0041,125.00,2026-05-05,one_time,Nødhjælp
+RB-0041,100.00,2026-08-14,regular,Akut hjælp
+RB-0041,200.00,2026-07-08,regular,Børns rettigheder
+RB-0041,250.00,2026-06-17,one_time,Nødhjælp
+RB-0041,150.00,2026-07-29,one_time,Akut hjælp
+RB-0041,100.00,2026-05-03,regular,Akut hjælp
+RB-0041,75.00,2026-08-18,regular,Akut hjælp
+RB-0041,75.00,2026-06-21,regular,Uddannelse
+RB-0042,100.00,2025-05-31,regular,Børns rettigheder
+RB-0042,50.00,2025-05-31,one_time,Uddannelse
+RB-0042,125.00,2026-01-13,one_time,Børns rettigheder
+RB-0042,100.00,2025-05-31,one_time,Nødhjælp
+RB-0042,75.00,2025-12-13,one_time,Nødhjælp
+RB-0042,200.00,2025-08-15,one_time,Akut hjælp
+RB-0043,50.00,2026-04-28,regular,Akut hjælp
+RB-0043,150.00,2026-10-25,one_time,Børns rettigheder
+RB-0043,75.00,2026-04-22,one_time,Akut hjælp
+RB-0043,50.00,2026-02-25,one_time,Uddannelse
+RB-0043,50.00,2025-12-05,one_time,Uddannelse
+RB-0043,200.00,2026-12-09,regular,Børns rettigheder
+RB-0043,125.00,2026-11-17,one_time,Børns rettigheder
+RB-0043,50.00,2026-03-08,regular,Akut hjælp
+RB-0043,100.00,2026-11-24,one_time,Nødhjælp
+RB-0043,75.00,2025-11-12,one_time,Uddannelse
+RB-0044,125.00,2026-08-26,one_time,Akut hjælp
+RB-0044,75.00,2026-09-13,one_time,Uddannelse
+RB-0045,75.00,2026-12-08,regular,Børns rettigheder
+RB-0045,150.00,2026-11-28,regular,Akut hjælp
+RB-0045,75.00,2026-12-04,regular,Akut hjælp
+RB-0045,75.00,2026-10-15,regular,Børns rettigheder
+RB-0045,150.00,2026-11-23,one_time,Nødhjælp
+RB-0045,150.00,2026-10-31,one_time,Nødhjælp
+RB-0045,75.00,2026-11-02,regular,Akut hjælp
+RB-0045,100.00,2026-11-02,regular,Nødhjælp
+RB-0046,100.00,2026-07-16,regular,Akut hjælp
+RB-0046,150.00,2026-08-28,one_time,Akut hjælp
+RB-0046,150.00,2026-04-22,regular,Akut hjælp
+RB-0046,100.00,2026-07-11,regular,Uddannelse
+RB-0046,125.00,2026-08-22,one_time,Børns rettigheder
+RB-0047,50.00,2025-03-21,one_time,Nødhjælp
+RB-0047,150.00,2025-04-13,regular,Akut hjælp
+RB-0047,150.00,2025-12-03,one_time,Uddannelse
+RB-0047,125.00,2025-09-22,one_time,Uddannelse
+RB-0047,100.00,2025-11-22,one_time,Akut hjælp
+RB-0048,250.00,2025-11-16,one_time,Nødhjælp
+RB-0048,100.00,2026-06-04,one_time,Børns rettigheder
+RB-0048,250.00,2026-02-25,regular,Nødhjælp
+RB-0048,100.00,2026-12-02,one_time,Uddannelse
+RB-0048,75.00,2026-09-23,one_time,Nødhjælp
+RB-0048,150.00,2026-05-30,regular,Akut hjælp
+RB-0048,200.00,2026-03-04,one_time,Uddannelse
+RB-0048,250.00,2025-11-15,one_time,Akut hjælp
+RB-0048,75.00,2026-04-19,one_time,Nødhjælp
+RB-0049,150.00,2026-10-26,one_time,Akut hjælp
+RB-0049,50.00,2026-11-06,one_time,Børns rettigheder
+RB-0049,150.00,2026-11-06,one_time,Uddannelse
+RB-0049,150.00,2026-11-06,one_time,Nødhjælp
+RB-0049,50.00,2026-10-14,regular,Nødhjælp
+RB-0049,150.00,2026-09-22,one_time,Uddannelse
+RB-0049,250.00,2026-09-03,one_time,Børns rettigheder
+RB-0050,125.00,2026-10-23,one_time,Børns rettigheder
+RB-0050,200.00,2026-12-09,regular,Børns rettigheder
+RB-0050,250.00,2026-10-08,one_time,Uddannelse
+RB-0050,150.00,2026-11-28,regular,Nødhjælp
+RB-0050,250.00,2026-11-13,one_time,Uddannelse
+RB-0050,50.00,2026-12-05,one_time,Børns rettigheder
+RB-0050,250.00,2026-11-18,one_time,Børns rettigheder
+RB-0050,150.00,2026-11-14,regular,Akut hjælp
+RB-0051,125.00,2026-08-17,regular,Børns rettigheder
+RB-0051,150.00,2026-06-16,one_time,Uddannelse
+RB-0052,125.00,2025-08-17,regular,Uddannelse
+RB-0052,125.00,2025-06-25,one_time,Nødhjælp
+RB-0052,150.00,2025-04-21,one_time,Børns rettigheder
+RB-0052,150.00,2025-03-05,one_time,Nødhjælp
+RB-0052,50.00,2025-04-04,regular,Uddannelse
+RB-0052,125.00,2026-01-16,regular,Akut hjælp
+RB-0053,125.00,2026-09-06,one_time,Akut hjælp
+RB-0053,50.00,2026-10-19,regular,Uddannelse
+RB-0053,50.00,2026-03-02,one_time,Akut hjælp
+RB-0054,125.00,2026-07-28,regular,Nødhjælp
+RB-0054,150.00,2026-06-17,regular,Akut hjælp
+RB-0054,75.00,2026-09-28,one_time,Uddannelse
+RB-0054,125.00,2026-09-03,regular,Børns rettigheder
+RB-0054,125.00,2026-09-29,one_time,Akut hjælp
+RB-0054,125.00,2026-08-26,regular,Uddannelse
+RB-0055,100.00,2026-11-23,regular,Akut hjælp
+RB-0055,250.00,2026-10-29,one_time,Uddannelse
+RB-0055,100.00,2026-10-15,one_time,Nødhjælp
+RB-0056,250.00,2026-04-17,regular,Uddannelse
+RB-0056,100.00,2026-06-07,one_time,Uddannelse
+RB-0056,150.00,2026-08-13,regular,Nødhjælp
+RB-0056,50.00,2026-04-24,one_time,Nødhjælp
+RB-0056,250.00,2026-05-22,one_time,Børns rettigheder
+RB-0056,200.00,2026-05-30,one_time,Nødhjælp
+RB-0056,75.00,2026-06-26,one_time,Nødhjælp
+RB-0056,250.00,2026-05-26,one_time,Børns rettigheder
+RB-0056,150.00,2026-05-20,one_time,Akut hjælp
+RB-0057,50.00,2026-02-09,regular,Uddannelse
+RB-0057,150.00,2025-12-12,regular,Akut hjælp
+RB-0057,125.00,2025-09-25,one_time,Nødhjælp
+RB-0057,50.00,2025-10-10,one_time,Børns rettigheder
+RB-0057,125.00,2025-11-04,regular,Børns rettigheder
+RB-0057,75.00,2025-03-27,one_time,Uddannelse
+RB-0057,125.00,2025-10-11,regular,Akut hjælp
+RB-0057,125.00,2025-10-08,regular,Akut hjælp
+RB-0058,125.00,2026-02-27,one_time,Nødhjælp
+RB-0058,200.00,2026-05-17,regular,Nødhjælp
+RB-0058,200.00,2026-01-17,one_time,Akut hjælp
+RB-0058,200.00,2026-11-26,regular,Akut hjælp
+RB-0058,125.00,2026-02-10,one_time,Børns rettigheder
+RB-0058,75.00,2025-12-15,regular,Uddannelse
+RB-0058,200.00,2025-11-20,regular,Børns rettigheder
+RB-0059,100.00,2026-10-07,regular,Nødhjælp
+RB-0059,50.00,2026-08-24,regular,Uddannelse
+RB-0059,150.00,2026-10-05,one_time,Akut hjælp
+RB-0060,75.00,2026-10-09,regular,Akut hjælp
+RB-0060,200.00,2026-10-07,one_time,Akut hjælp
+RB-0061,200.00,2026-04-20,one_time,Børns rettigheder
+RB-0061,50.00,2026-04-18,one_time,Uddannelse
+RB-0061,250.00,2026-04-26,regular,Akut hjælp
+RB-0061,75.00,2026-04-25,one_time,Børns rettigheder
+RB-0061,100.00,2026-07-10,regular,Akut hjælp
+RB-0061,100.00,2026-07-06,regular,Akut hjælp
+RB-0061,250.00,2026-08-12,regular,Nødhjælp
+RB-0061,200.00,2026-04-14,one_time,Akut hjælp
+RB-0061,150.00,2026-07-31,regular,Nødhjælp
+RB-0062,100.00,2026-01-08,one_time,Uddannelse
+RB-0062,100.00,2025-06-15,regular,Nødhjælp
+RB-0062,250.00,2025-03-16,one_time,Børns rettigheder
+RB-0062,250.00,2025-11-14,regular,Nødhjælp
+RB-0062,75.00,2025-11-28,one_time,Nødhjælp
+RB-0062,250.00,2025-03-11,one_time,Akut hjælp
+RB-0062,150.00,2026-01-22,one_time,Akut hjælp
+RB-0062,125.00,2025-09-24,regular,Børns rettigheder
+RB-0062,150.00,2025-09-10,one_time,Uddannelse
+RB-0062,125.00,2025-08-15,one_time,Børns rettigheder
+RB-0063,200.00,2026-01-19,one_time,Børns rettigheder
+RB-0063,125.00,2026-03-12,regular,Akut hjælp
+RB-0063,125.00,2026-08-24,one_time,Uddannelse
+RB-0063,100.00,2026-07-18,regular,Akut hjælp
+RB-0063,200.00,2026-06-18,regular,Børns rettigheder
+RB-0063,200.00,2026-10-21,one_time,Børns rettigheder
+RB-0063,250.00,2026-10-08,regular,Akut hjælp
+RB-0063,50.00,2026-04-21,one_time,Nødhjælp
+RB-0063,75.00,2025-12-23,one_time,Nødhjælp
+RB-0064,200.00,2026-08-24,regular,Akut hjælp
+RB-0064,200.00,2026-10-18,regular,Børns rettigheder
+RB-0064,125.00,2026-09-17,regular,Nødhjælp
+RB-0064,150.00,2026-09-14,one_time,Børns rettigheder
+RB-0064,200.00,2026-11-08,one_time,Børns rettigheder
+RB-0064,200.00,2026-07-25,regular,Akut hjælp
+RB-0064,75.00,2026-10-23,one_time,Børns rettigheder
+RB-0064,50.00,2026-10-15,one_time,Uddannelse
+RB-0065,200.00,2026-11-13,regular,Akut hjælp
+RB-0065,250.00,2026-10-15,regular,Børns rettigheder
+RB-0065,75.00,2026-11-28,regular,Akut hjælp
+RB-0065,125.00,2026-10-27,one_time,Nødhjælp
+RB-0065,100.00,2026-11-09,regular,Nødhjælp
+RB-0065,150.00,2026-10-01,one_time,Børns rettigheder
+RB-0065,75.00,2026-11-02,regular,Akut hjælp
+RB-0066,125.00,2026-05-08,regular,Nødhjælp
+RB-0066,200.00,2026-05-07,regular,Børns rettigheder
+RB-0066,100.00,2026-06-11,regular,Akut hjælp
+RB-0066,125.00,2026-04-19,one_time,Nødhjælp
+RB-0066,250.00,2026-05-14,regular,Børns rettigheder
+RB-0067,125.00,2025-10-19,regular,Uddannelse
+RB-0067,125.00,2025-04-12,regular,Børns rettigheder
+RB-0067,50.00,2025-11-30,one_time,Børns rettigheder
+RB-0067,150.00,2025-08-15,regular,Uddannelse
+RB-0067,200.00,2025-04-28,regular,Børns rettigheder
+RB-0067,200.00,2026-03-29,regular,Børns rettigheder
+RB-0067,125.00,2026-01-11,one_time,Uddannelse
+RB-0067,100.00,2026-01-09,regular,Uddannelse
+RB-0067,50.00,2025-03-25,regular,Uddannelse
+RB-0067,100.00,2025-08-28,regular,Uddannelse
+RB-0068,50.00,2026-12-09,regular,Nødhjælp
+RB-0068,125.00,2026-11-17,one_time,Akut hjælp
+RB-0068,75.00,2026-09-25,regular,Akut hjælp
+RB-0068,100.00,2026-08-18,regular,Akut hjælp
+RB-0068,100.00,2025-12-07,one_time,Børns rettigheder
+RB-0068,100.00,2026-02-21,regular,Børns rettigheder
+RB-0068,75.00,2026-09-10,regular,Akut hjælp
+RB-0068,125.00,2026-11-05,one_time,Uddannelse
+RB-0068,50.00,2026-06-26,one_time,Børns rettigheder
+RB-0068,75.00,2026-06-05,one_time,Uddannelse
+RB-0069,75.00,2026-10-15,regular,Akut hjælp
+RB-0069,50.00,2026-07-08,regular,Uddannelse
+RB-0069,50.00,2026-10-18,regular,Akut hjælp
+RB-0069,125.00,2026-08-07,regular,Børns rettigheder
+RB-0069,75.00,2026-07-04,one_time,Børns rettigheder
+RB-0069,50.00,2026-06-18,one_time,Nødhjælp
+RB-0070,100.00,2026-10-14,regular,Børns rettigheder
+RB-0070,75.00,2026-11-15,regular,Nødhjælp
+RB-0070,75.00,2026-11-27,one_time,Akut hjælp
+RB-0070,125.00,2026-10-31,regular,Uddannelse
+RB-0070,125.00,2026-11-14,one_time,Akut hjælp
+RB-0070,250.00,2026-11-07,regular,Børns rettigheder
+RB-0070,250.00,2026-11-20,one_time,Børns rettigheder
+RB-0071,150.00,2026-06-02,regular,Uddannelse
+RB-0071,250.00,2026-07-07,regular,Børns rettigheder
+RB-0071,250.00,2026-05-31,one_time,Nødhjælp
+RB-0071,125.00,2026-08-18,regular,Nødhjælp
+RB-0071,50.00,2026-08-11,regular,Nødhjælp
+RB-0071,75.00,2026-08-09,one_time,Uddannelse
+RB-0071,150.00,2026-08-21,one_time,Børns rettigheder
+RB-0072,200.00,2025-12-24,one_time,Nødhjælp
+RB-0072,250.00,2026-02-16,one_time,Børns rettigheder
+RB-0072,125.00,2026-03-14,regular,Nødhjælp
+RB-0073,150.00,2026-05-14,one_time,Børns rettigheder
+RB-0073,100.00,2026-10-27,one_time,Nødhjælp
+RB-0073,75.00,2026-05-10,regular,Børns rettigheder
+RB-0073,250.00,2026-05-29,one_time,Akut hjælp
+RB-0073,250.00,2026-03-07,one_time,Uddannelse
+RB-0073,150.00,2026-02-24,one_time,Akut hjælp
+RB-0073,75.00,2026-07-25,regular,Uddannelse
+RB-0073,75.00,2026-02-08,regular,Uddannelse
+RB-0073,250.00,2026-11-11,one_time,Uddannelse
+RB-0074,150.00,2026-06-18,regular,Nødhjælp
+RB-0074,150.00,2026-07-07,one_time,Nødhjælp
+RB-0074,50.00,2026-07-08,regular,Børns rettigheder
+RB-0074,150.00,2026-09-12,regular,Børns rettigheder
+RB-0074,125.00,2026-06-29,regular,Uddannelse
+RB-0074,250.00,2026-09-20,regular,Uddannelse
+RB-0074,250.00,2026-09-26,one_time,Børns rettigheder
+RB-0075,250.00,2026-11-22,regular,Uddannelse
+RB-0075,100.00,2026-12-01,one_time,Børns rettigheder
+RB-0075,100.00,2026-10-28,one_time,Nødhjælp
+RB-0075,200.00,2026-11-20,one_time,Akut hjælp
+RB-0076,75.00,2026-08-10,regular,Akut hjælp
+RB-0076,50.00,2026-04-19,regular,Uddannelse
+RB-0076,200.00,2026-07-17,regular,Akut hjælp
+RB-0076,100.00,2026-08-06,regular,Nødhjælp
+RB-0076,100.00,2026-06-15,regular,Børns rettigheder
+RB-0076,125.00,2026-06-18,regular,Uddannelse
+RB-0077,125.00,2026-03-11,one_time,Akut hjælp
+RB-0077,125.00,2026-01-09,one_time,Akut hjælp
+RB-0078,100.00,2026-06-30,regular,Børns rettigheder
+RB-0078,75.00,2026-06-18,one_time,Nødhjælp
+RB-0079,100.00,2026-10-18,one_time,Børns rettigheder
+RB-0079,200.00,2026-07-23,regular,Akut hjælp
+RB-0079,50.00,2026-10-01,regular,Uddannelse
+RB-0079,75.00,2026-09-19,one_time,Uddannelse
+RB-0079,100.00,2026-08-30,regular,Børns rettigheder
+RB-0079,125.00,2026-10-29,one_time,Nødhjælp
+RB-0079,100.00,2026-10-28,regular,Akut hjælp
+RB-0079,100.00,2026-10-19,one_time,Nødhjælp
+RB-0079,50.00,2026-10-17,regular,Nødhjælp
+RB-0079,50.00,2026-08-28,one_time,Børns rettigheder
+RB-0080,100.00,2026-10-23,regular,Akut hjælp
+RB-0080,100.00,2026-12-05,one_time,Akut hjælp
+RB-0080,75.00,2026-11-07,one_time,Børns rettigheder
+RB-0080,250.00,2026-11-21,regular,Børns rettigheder
+RB-0080,250.00,2026-10-27,one_time,Nødhjælp
+RB-0080,50.00,2026-10-01,one_time,Akut hjælp
+RB-0080,200.00,2026-10-03,one_time,Nødhjælp
+RB-0081,50.00,2026-08-10,one_time,Børns rettigheder
+RB-0081,75.00,2026-05-23,regular,Uddannelse
+RB-0081,200.00,2026-06-22,regular,Børns rettigheder
+RB-0081,150.00,2026-06-04,one_time,Uddannelse
+RB-0081,150.00,2026-07-03,one_time,Børns rettigheder
+RB-0082,100.00,2026-01-06,one_time,Nødhjælp
+RB-0082,150.00,2025-05-23,one_time,Børns rettigheder
+RB-0083,75.00,2026-08-16,one_time,Akut hjælp
+RB-0083,250.00,2025-11-09,one_time,Uddannelse
+RB-0083,125.00,2025-12-02,regular,Nødhjælp
+RB-0084,250.00,2026-09-22,regular,Børns rettigheder
+RB-0084,50.00,2026-09-08,one_time,Børns rettigheder
+RB-0084,200.00,2026-08-10,regular,Uddannelse
+RB-0084,250.00,2026-08-08,one_time,Akut hjælp
+RB-0085,100.00,2026-11-10,one_time,Akut hjælp
+RB-0085,250.00,2026-11-18,one_time,Uddannelse
+RB-0086,200.00,2026-07-16,regular,Uddannelse
+RB-0086,150.00,2026-05-30,regular,Børns rettigheder
+RB-0086,75.00,2026-05-13,regular,Børns rettigheder
+RB-0086,100.00,2026-07-16,one_time,Uddannelse
+RB-0086,125.00,2026-05-26,one_time,Akut hjælp
+RB-0087,50.00,2025-04-19,one_time,Børns rettigheder
+RB-0087,100.00,2025-10-14,one_time,Uddannelse
+RB-0087,200.00,2025-11-22,one_time,Nødhjælp
+RB-0087,150.00,2026-01-18,regular,Børns rettigheder
+RB-0087,125.00,2025-06-01,one_time,Nødhjælp
+RB-0087,50.00,2025-03-31,one_time,Uddannelse
+RB-0088,250.00,2026-01-18,one_time,Uddannelse
+RB-0088,100.00,2026-03-26,regular,Nødhjælp
+RB-0088,50.00,2026-07-13,one_time,Nødhjælp
+RB-0088,100.00,2025-11-26,regular,Uddannelse
+RB-0088,50.00,2026-01-09,regular,Uddannelse
+RB-0088,200.00,2026-08-18,one_time,Akut hjælp
+RB-0088,100.00,2026-06-24,one_time,Uddannelse
+RB-0088,250.00,2026-04-17,regular,Akut hjælp
+RB-0088,250.00,2026-11-13,regular,Akut hjælp
+RB-0088,150.00,2026-09-02,regular,Akut hjælp
+RB-0089,75.00,2026-09-01,regular,Nødhjælp
+RB-0089,250.00,2026-07-08,regular,Nødhjælp
+RB-0089,200.00,2026-07-22,one_time,Akut hjælp
+RB-0089,125.00,2026-07-24,one_time,Børns rettigheder
+RB-0089,150.00,2026-11-01,regular,Uddannelse
+RB-0089,100.00,2026-11-07,regular,Børns rettigheder
+RB-0089,200.00,2026-11-09,regular,Nødhjælp
+RB-0089,100.00,2026-08-14,regular,Børns rettigheder
+RB-0089,150.00,2026-08-04,one_time,Nødhjælp
+RB-0090,100.00,2026-11-02,one_time,Uddannelse
+RB-0090,200.00,2026-10-16,regular,Uddannelse
+RB-0091,125.00,2026-09-02,one_time,Børns rettigheder
+RB-0091,200.00,2026-08-30,regular,Børns rettigheder
+RB-0091,200.00,2026-08-30,regular,Akut hjælp
+RB-0091,125.00,2026-05-21,regular,Uddannelse
+RB-0091,200.00,2026-05-13,regular,Nødhjælp
+RB-0091,100.00,2026-09-09,one_time,Børns rettigheder
+RB-0091,100.00,2026-05-01,regular,Akut hjælp
+RB-0092,150.00,2025-04-01,regular,Uddannelse
+RB-0092,250.00,2026-02-05,regular,Akut hjælp
+RB-0092,150.00,2025-12-24,regular,Uddannelse
+RB-0092,75.00,2025-07-11,one_time,Akut hjælp
+RB-0092,75.00,2025-11-04,regular,Akut hjælp
+RB-0092,200.00,2025-12-19,one_time,Uddannelse
+RB-0092,50.00,2025-12-05,regular,Børns rettigheder
+RB-0092,250.00,2026-02-07,one_time,Nødhjælp
+RB-0092,250.00,2026-02-17,regular,Børns rettigheder
+RB-0092,200.00,2025-11-24,regular,Akut hjælp
+RB-0093,50.00,2025-11-27,regular,Børns rettigheder
+RB-0093,250.00,2026-12-06,regular,Nødhjælp
+RB-0093,100.00,2026-06-25,one_time,Uddannelse
+RB-0093,50.00,2025-11-30,one_time,Uddannelse
+RB-0093,50.00,2026-09-08,one_time,Akut hjælp
+RB-0093,100.00,2026-04-21,one_time,Akut hjælp
+RB-0093,200.00,2026-05-09,regular,Børns rettigheder
+RB-0093,200.00,2026-10-04,regular,Nødhjælp
+RB-0094,100.00,2026-10-25,one_time,Børns rettigheder
+RB-0094,250.00,2026-06-29,regular,Uddannelse
+RB-0095,250.00,2026-12-01,one_time,Uddannelse
+RB-0095,100.00,2026-11-10,one_time,Børns rettigheder
+RB-0095,75.00,2026-10-07,one_time,Akut hjælp
+RB-0095,50.00,2026-11-10,one_time,Akut hjælp
+RB-0096,100.00,2026-06-16,regular,Nødhjælp
+RB-0096,100.00,2026-05-18,one_time,Uddannelse
+RB-0096,50.00,2026-05-19,regular,Nødhjælp
+RB-0096,100.00,2026-09-11,one_time,Uddannelse
+RB-0096,150.00,2026-04-24,one_time,Børns rettigheder
+RB-0096,75.00,2026-08-31,one_time,Nødhjælp
+RB-0096,50.00,2026-05-30,one_time,Nødhjælp
+RB-0096,50.00,2026-07-25,one_time,Nødhjælp
+RB-0096,250.00,2026-05-17,regular,Uddannelse
+RB-0097,200.00,2026-03-12,regular,Akut hjælp
+RB-0097,200.00,2025-08-13,regular,Akut hjælp
+RB-0097,150.00,2026-04-02,regular,Akut hjælp
+RB-0097,125.00,2025-06-09,regular,Nødhjælp
+RB-0097,250.00,2025-03-26,regular,Børns rettigheder
+RB-0097,200.00,2025-09-18,one_time,Akut hjælp
+RB-0097,150.00,2025-09-02,regular,Uddannelse
+RB-0097,100.00,2025-09-13,one_time,Akut hjælp
+RB-0098,75.00,2026-01-21,regular,Nødhjælp
+RB-0098,200.00,2026-01-25,one_time,Uddannelse
+RB-0098,75.00,2025-12-31,regular,Uddannelse
+RB-0098,50.00,2025-12-12,one_time,Akut hjælp
+RB-0098,150.00,2026-02-15,one_time,Uddannelse
+RB-0098,250.00,2026-05-08,regular,Børns rettigheder
+RB-0098,125.00,2026-11-28,regular,Børns rettigheder
+RB-0098,50.00,2026-01-01,regular,Uddannelse
+RB-0098,250.00,2025-11-21,regular,Uddannelse
+RB-0098,100.00,2025-12-26,regular,Børns rettigheder
+RB-0099,250.00,2026-07-03,one_time,Børns rettigheder
+RB-0099,125.00,2026-08-05,one_time,Uddannelse
+RB-0099,50.00,2026-06-22,regular,Uddannelse
+RB-0099,150.00,2026-09-20,one_time,Nødhjælp
+RB-0099,250.00,2026-08-08,regular,Nødhjælp
+RB-0100,100.00,2026-10-17,one_time,Nødhjælp
+RB-0100,150.00,2026-11-20,one_time,Børns rettigheder

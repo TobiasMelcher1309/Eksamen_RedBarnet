@@ -1,0 +1,36 @@
+from datetime import datetime
+
+from pydantic import BaseModel
+
+
+class ChurnTrainingRead(BaseModel):
+    model_version: str
+    training_records: int
+    cancelled_records: int
+    active_records: int
+    accuracy: float
+    precision: float
+    recall: float
+    f1_score: float
+    note: str
+
+
+class ChurnPredictionRead(BaseModel):
+    donor_id: int
+    donor_name: str
+    churn_probability: float
+    risk_level: str
+    positive_factors: list[dict]
+    negative_factors: list[dict]
+    shap_base_value: float
+    model_version: str
+    calculated_at: datetime
+
+
+class ChurnOverviewRead(BaseModel):
+    total_donors: int
+    high_risk: int
+    medium_risk: int
+    low_risk: int
+    predictions: list[ChurnPredictionRead]
+    note: str

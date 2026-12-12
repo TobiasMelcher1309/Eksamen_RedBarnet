@@ -99,3 +99,86 @@ pip-audit -r requirements.txt
 ## Data og GDPR
 
 Brug kun syntetiske/fiktive donoroplysninger i udviklingsmiljøet. Beskyt `.env`, begræns adgang, og dokumentér formål, opbevaring og sletning af personoplysninger, før løsningen anvendes med rigtige donordata.
+
+
+## 6. Indlæs fiktive demo-data
+
+Projektet indeholder 100 fiktive donorer samt tilhørende donationer, aftaler og interaktioner. Alle navne, kontaktoplysninger og hændelser er syntetiske og må kun bruges til demo/test.
+
+Når Docker-containere kører, og tabellerne er oprettet, kør fra projektmappen:
+
+```powershell
+docker compose exec api python -m scripts.import_synthetic_data
+```
+
+Importen er sikker at gentage: eksisterende donor-ID'er springes over. Kontrollér resultatet i API-dokumentationen på http://localhost:8000/docs.
+
+Nye endpoints:
+
+- `GET /api/donors` – hent donorer. Understøtter `limit`, `offset` og `status`.
+- `GET /api/donors/{donor_id}` – hent én donor.
+
+Eksempel på filtrering: `http://localhost:8000/api/donors?status=active&limit=20`.
+
+## 7. ZIP og sikkerhed
+
+`.env` er med vilje ikke inkluderet i projektets ZIP. Behold din eksisterende lokale `.env`-fil, og del den aldrig eller læg den på GitHub. `.env.example` er inkluderet som skabelon.
+
+
+## 8. Mini machine learning-model til churn
+
+Projektet indeholder nu en lille Random Forest-model fra `scikit-learn`. Den bruger
+udelukkende de fiktive data i demo-databasen. Modellen lærer at skelne mellem
+aktive og opsagte aftaler ud fra adfærd og historik, fx:
+
+- antal og gennemsnitligt beløb af donationer
+- tid siden seneste donation
+- antal interaktioner og tid siden seneste kontakt
+- registrerede klager og betalingspåmindelser
+- donorens anciennitet og donationsfrekvens
+
+### Kør modellen
+
+Genbyg API-containeren, så scikit-learn bliver installeret:
+
+```powershell
+docker compose up -d --build
+```
+
+Træning og evaluering:
+
+- `POST http://localhost:8000/api/churn/train`
+- Åbn `http://localhost:8000/docs`, vælg `POST /api/churn/train`, og tryk **Try it out** og **Execute**.
+
+Se churn-forudsigelser for alle donorer:
+
+- `GET http://localhost:8000/api/churn/predictions`
+- Endpointet beregner en sandsynlighed, risikoniveau og forklarende signaler for hver
+  donor og gemmer resultatet i `churn_results`.
+
+Risikoniveauerne er demo-grænser: lav under 35 %, middel fra 35 % til under 65 %,
+høj fra 65 %.
+
+### Vigtig faglig afgrænsning
+
+Datasættet indeholder 100 syntetiske donorer, hvor 17 aftaler er markeret som
+opsagte og 83 som aktive. Det giver os labels, som modellen kan trænes på, og gør
+det muligt at demonstrere hele ML-flowet uden adgang til Red Barnets rigtige data.
+
+Det er en prototype og ikke en valideret churn-model. Dataene er små og kunstigt
+genererede, og mønstrene i dem er ikke dokumentation for faktisk donoradfærd.
+Evalueringstallene fra et lille holdout-sæt er derfor kun tekniske demonstrationsmål.
+En rigtig model kræver flere historiske observationer, en klart defineret
+forudsigelseshorisont og validering på data, som modellen ikke har set før.
+
+
+## SHAP-forklaringer af churn-modellen
+
+Churn-predictions indeholder nu SHAP-baserede forklaringer for hver donor:
+- `positive_factors`: features, der ifølge modellens SHAP-værdier øger churn-outputtet.
+- `negative_factors`: features, der ifølge modellens SHAP-værdier reducerer churn-outputtet.
+- `shap_base_value`: modellens gennemsnitlige churn-output i SHAP-background datasættet.
+
+SHAP-værdierne er bidrag til modellens churn-output (sandsynlighedsskala), ikke selvstændige sandsynligheder. Positive og negative SHAP-værdier forklarer modellens beregning; de er ikke årsagsforklaringer. SHAP-beregningen bruger samme Random Forest-model som prediction-endpointet og et background-sæt af donorfeatures.
+
+Efter opdateringen skal API-containeren bygges igen med `docker compose up -d --build`.
