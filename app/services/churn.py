@@ -59,9 +59,7 @@ def donor_features(donor: Donor, today: date | None = None) -> dict[str, float]:
     interactions = [item for item in donor.interactions if item.occurred_at]
     amounts = np.array([float(item.amount) for item in donations], dtype=float)
     last_donation = donations[-1].donation_date if donations else None
-    last_interaction = max(
-        (item.occurred_at for item in interactions), default=None
-    )
+    last_interaction = max((item.occurred_at for item in interactions), default=None)
     donor_since = donor.donor_since
     tenure_days = max((reference_date - donor_since).days, 0) if donor_since else 0
     return {
@@ -200,7 +198,11 @@ def _shap_explanation(
     if base_values.ndim == 2:
         base_value = float(base_values[0, churn_class_index])
     elif base_values.ndim == 1:
-        base_value = float(base_values[churn_class_index]) if base_values.size > 1 else float(base_values[0])
+        base_value = (
+            float(base_values[churn_class_index])
+            if base_values.size > 1
+            else float(base_values[0])
+        )
     else:
         base_value = float(base_values)
 

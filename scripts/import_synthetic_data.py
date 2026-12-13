@@ -53,38 +53,46 @@ def import_data() -> dict[str, int]:
         for row in rows("donations.csv"):
             if row["external_id"] not in new_external_ids:
                 continue
-            db.add(Donation(
-                donor_id=donor_by_external[row["external_id"]].id,
-                amount=Decimal(row["amount"]),
-                donation_date=date.fromisoformat(row["donation_date"]),
-                donation_type=row["donation_type"],
-                campaign=row["campaign"],
-            ))
+            db.add(
+                Donation(
+                    donor_id=donor_by_external[row["external_id"]].id,
+                    amount=Decimal(row["amount"]),
+                    donation_date=date.fromisoformat(row["donation_date"]),
+                    donation_type=row["donation_type"],
+                    campaign=row["campaign"],
+                )
+            )
             imported["donations"] += 1
 
         for row in rows("agreements.csv"):
             if row["external_id"] not in new_external_ids:
                 continue
-            db.add(Agreement(
-                donor_id=donor_by_external[row["external_id"]].id,
-                amount=Decimal(row["amount"]),
-                frequency=row["frequency"],
-                status=row["status"],
-                start_date=date.fromisoformat(row["start_date"]),
-                end_date=date.fromisoformat(row["end_date"]) if row["end_date"] else None,
-            ))
+            db.add(
+                Agreement(
+                    donor_id=donor_by_external[row["external_id"]].id,
+                    amount=Decimal(row["amount"]),
+                    frequency=row["frequency"],
+                    status=row["status"],
+                    start_date=date.fromisoformat(row["start_date"]),
+                    end_date=date.fromisoformat(row["end_date"])
+                    if row["end_date"]
+                    else None,
+                )
+            )
             imported["agreements"] += 1
 
         for row in rows("interactions.csv"):
             if row["external_id"] not in new_external_ids:
                 continue
-            db.add(Interaction(
-                donor_id=donor_by_external[row["external_id"]].id,
-                interaction_type=row["interaction_type"],
-                description=row["description"],
-                occurred_at=datetime.fromisoformat(row["occurred_at"]),
-                channel=row["channel"],
-            ))
+            db.add(
+                Interaction(
+                    donor_id=donor_by_external[row["external_id"]].id,
+                    interaction_type=row["interaction_type"],
+                    description=row["description"],
+                    occurred_at=datetime.fromisoformat(row["occurred_at"]),
+                    channel=row["channel"],
+                )
+            )
             imported["interactions"] += 1
         db.commit()
     return imported
@@ -92,6 +100,9 @@ def import_data() -> dict[str, int]:
 
 if __name__ == "__main__":
     counts = import_data()
-    print("Import gennemført:", ", ".join(f"{key}: {value}" for key, value in counts.items()))
+    print(
+        "Import gennemført:",
+        ", ".join(f"{key}: {value}" for key, value in counts.items()),
+    )
     if not counts["donors"]:
         print("Ingen nye donorer blev tilføjet. Datasættet er allerede importeret.")
