@@ -199,3 +199,348 @@ RB-0099,payment_reminder,Kontakt vedrørende donation,2026-04-25 10:00:00,phone
 RB-0099,payment_reminder,Kontakt vedrørende donation,2025-08-05 10:00:00,letter
 RB-0100,email_open,Tak for støtten,2026-04-16 10:00:00,web
 RB-0100,payment_reminder,Opfølgning på betaling,2026-02-08 08:00:00,letter
+RB-0101,phone_call,Syntetisk phone call interaktion,2025-08-24T00:00:00+00:00,letter
+RB-0101,thank_you,Syntetisk thank you interaktion,2024-11-08T00:00:00+00:00,email
+RB-0101,payment_reminder,Syntetisk payment reminder interaktion,2024-07-24T00:00:00+00:00,email
+RB-0102,email,Syntetisk email interaktion,2026-11-23T00:00:00+00:00,phone
+RB-0102,thank_you,Syntetisk thank you interaktion,2025-01-29T00:00:00+00:00,letter
+RB-0103,email,Syntetisk email interaktion,2024-11-03T00:00:00+00:00,email
+RB-0103,payment_reminder,Syntetisk payment reminder interaktion,2026-02-20T00:00:00+00:00,phone
+RB-0103,complaint,Syntetisk complaint interaktion,2025-09-04T00:00:00+00:00,letter
+RB-0104,complaint,Syntetisk complaint interaktion,2024-11-12T00:00:00+00:00,email
+RB-0104,thank_you,Syntetisk thank you interaktion,2025-07-25T00:00:00+00:00,email
+RB-0105,email,Syntetisk email interaktion,2026-01-14T00:00:00+00:00,letter
+RB-0105,email,Syntetisk email interaktion,2025-07-16T00:00:00+00:00,email
+RB-0105,email,Syntetisk email interaktion,2025-04-19T00:00:00+00:00,letter
+RB-0105,thank_you,Syntetisk thank you interaktion,2025-10-21T00:00:00+00:00,letter
+RB-0106,thank_you,Syntetisk thank you interaktion,2026-10-16T00:00:00+00:00,phone
+RB-0106,thank_you,Syntetisk thank you interaktion,2026-03-12T00:00:00+00:00,email
+RB-0106,phone_call,Syntetisk phone call interaktion,2024-05-20T00:00:00+00:00,phone
+RB-0107,thank_you,Syntetisk thank you interaktion,2025-09-25T00:00:00+00:00,phone
+RB-0107,thank_you,Syntetisk thank you interaktion,2026-08-20T00:00:00+00:00,letter
+RB-0108,complaint,Syntetisk complaint interaktion,2025-04-23T00:00:00+00:00,phone
+RB-0108,payment_reminder,Syntetisk payment reminder interaktion,2026-04-16T00:00:00+00:00,phone
+RB-0108,email,Syntetisk email interaktion,2026-03-29T00:00:00+00:00,letter
+RB-0108,complaint,Syntetisk complaint interaktion,2025-03-01T00:00:00+00:00,email
+RB-0109,thank_you,Syntetisk thank you interaktion,2024-03-11T00:00:00+00:00,phone
+RB-0110,phone_call,Syntetisk phone call interaktion,2024-08-21T00:00:00+00:00,phone
+RB-0110,phone_call,Syntetisk phone call interaktion,2026-09-16T00:00:00+00:00,letter
+RB-0110,thank_you,Syntetisk thank you interaktion,2026-10-06T00:00:00+00:00,email
+RB-0111,payment_reminder,Syntetisk payment reminder interaktion,2024-03-23T00:00:00+00:00,phone
+RB-0111,thank_you,Syntetisk thank you interaktion,2026-09-05T00:00:00+00:00,phone
+RB-0112,payment_reminder,Syntetisk payment reminder interaktion,2024-03-10T00:00:00+00:00,phone
+RB-0113,email,Syntetisk email interaktion,2026-01-02T00:00:00+00:00,email
+RB-0113,email,Syntetisk email interaktion,2026-03-27T00:00:00+00:00,email
+RB-0113,email,Syntetisk email interaktion,2026-05-25T00:00:00+00:00,phone
+RB-0113,payment_reminder,Syntetisk payment reminder interaktion,2026-11-19T00:00:00+00:00,email
+RB-0114,email,Syntetisk email interaktion,2026-01-15T00:00:00+00:00,phone
+RB-0114,thank_you,Syntetisk thank you interaktion,2025-04-28T00:00:00+00:00,email
+RB-0114,payment_reminder,Syntetisk payment reminder interaktion,2025-07-13T00:00:00+00:00,email
+RB-0114,thank_you,Syntetisk thank you interaktion,2026-09-27T00:00:00+00:00,letter
+RB-0115,payment_reminder,Syntetisk payment reminder interaktion,2024-03-08T00:00:00+00:00,phone
+RB-0115,email,Syntetisk email interaktion,2024-07-14T00:00:00+00:00,phone
+RB-0116,complaint,Syntetisk complaint interaktion,2025-01-27T00:00:00+00:00,letter
+RB-0116,thank_you,Syntetisk thank you interaktion,2025-03-13T00:00:00+00:00,email
+RB-0116,payment_reminder,Syntetisk payment reminder interaktion,2024-08-09T00:00:00+00:00,email
+RB-0117,payment_reminder,Syntetisk payment reminder interaktion,2024-07-22T00:00:00+00:00,letter
+RB-0117,email,Syntetisk email interaktion,2024-03-15T00:00:00+00:00,email
+RB-0117,email,Syntetisk email interaktion,2025-09-04T00:00:00+00:00,letter
+RB-0118,phone_call,Syntetisk phone call interaktion,2025-09-30T00:00:00+00:00,phone
+RB-0118,payment_reminder,Syntetisk payment reminder interaktion,2026-10-24T00:00:00+00:00,email
+RB-0118,thank_you,Syntetisk thank you interaktion,2025-07-12T00:00:00+00:00,letter
+RB-0119,email,Syntetisk email interaktion,2024-07-04T00:00:00+00:00,letter
+RB-0119,payment_reminder,Syntetisk payment reminder interaktion,2024-05-18T00:00:00+00:00,letter
+RB-0119,phone_call,Syntetisk phone call interaktion,2026-01-02T00:00:00+00:00,phone
+RB-0120,thank_you,Syntetisk thank you interaktion,2025-03-08T00:00:00+00:00,letter
+RB-0121,email,Syntetisk email interaktion,2024-05-07T00:00:00+00:00,letter
+RB-0121,payment_reminder,Syntetisk payment reminder interaktion,2025-06-07T00:00:00+00:00,letter
+RB-0122,phone_call,Syntetisk phone call interaktion,2024-10-23T00:00:00+00:00,letter
+RB-0123,thank_you,Syntetisk thank you interaktion,2025-02-25T00:00:00+00:00,email
+RB-0124,payment_reminder,Syntetisk payment reminder interaktion,2024-11-17T00:00:00+00:00,email
+RB-0124,email,Syntetisk email interaktion,2024-08-23T00:00:00+00:00,phone
+RB-0124,email,Syntetisk email interaktion,2026-01-27T00:00:00+00:00,email
+RB-0125,phone_call,Syntetisk phone call interaktion,2024-06-06T00:00:00+00:00,letter
+RB-0125,email,Syntetisk email interaktion,2025-06-08T00:00:00+00:00,letter
+RB-0126,thank_you,Syntetisk thank you interaktion,2026-06-20T00:00:00+00:00,letter
+RB-0126,phone_call,Syntetisk phone call interaktion,2025-12-15T00:00:00+00:00,letter
+RB-0126,email,Syntetisk email interaktion,2025-11-28T00:00:00+00:00,phone
+RB-0127,thank_you,Syntetisk thank you interaktion,2024-04-29T00:00:00+00:00,letter
+RB-0127,payment_reminder,Syntetisk payment reminder interaktion,2026-03-11T00:00:00+00:00,phone
+RB-0127,thank_you,Syntetisk thank you interaktion,2026-03-27T00:00:00+00:00,letter
+RB-0127,email,Syntetisk email interaktion,2024-08-01T00:00:00+00:00,letter
+RB-0128,email,Syntetisk email interaktion,2026-07-19T00:00:00+00:00,email
+RB-0128,email,Syntetisk email interaktion,2024-05-10T00:00:00+00:00,letter
+RB-0128,thank_you,Syntetisk thank you interaktion,2024-05-07T00:00:00+00:00,letter
+RB-0129,phone_call,Syntetisk phone call interaktion,2024-06-27T00:00:00+00:00,email
+RB-0129,email,Syntetisk email interaktion,2026-09-03T00:00:00+00:00,letter
+RB-0130,email,Syntetisk email interaktion,2026-08-25T00:00:00+00:00,phone
+RB-0130,email,Syntetisk email interaktion,2024-07-16T00:00:00+00:00,letter
+RB-0130,phone_call,Syntetisk phone call interaktion,2024-12-25T00:00:00+00:00,email
+RB-0131,thank_you,Syntetisk thank you interaktion,2025-06-19T00:00:00+00:00,phone
+RB-0131,email,Syntetisk email interaktion,2026-08-01T00:00:00+00:00,phone
+RB-0131,phone_call,Syntetisk phone call interaktion,2026-10-15T00:00:00+00:00,phone
+RB-0131,email,Syntetisk email interaktion,2025-07-11T00:00:00+00:00,phone
+RB-0132,payment_reminder,Syntetisk payment reminder interaktion,2025-10-16T00:00:00+00:00,letter
+RB-0132,email,Syntetisk email interaktion,2026-07-08T00:00:00+00:00,email
+RB-0132,email,Syntetisk email interaktion,2026-08-19T00:00:00+00:00,letter
+RB-0132,phone_call,Syntetisk phone call interaktion,2026-01-12T00:00:00+00:00,phone
+RB-0133,thank_you,Syntetisk thank you interaktion,2026-11-14T00:00:00+00:00,email
+RB-0133,thank_you,Syntetisk thank you interaktion,2025-09-01T00:00:00+00:00,letter
+RB-0133,phone_call,Syntetisk phone call interaktion,2026-04-14T00:00:00+00:00,phone
+RB-0133,thank_you,Syntetisk thank you interaktion,2024-08-29T00:00:00+00:00,phone
+RB-0134,email,Syntetisk email interaktion,2024-11-30T00:00:00+00:00,letter
+RB-0134,thank_you,Syntetisk thank you interaktion,2025-09-23T00:00:00+00:00,letter
+RB-0135,complaint,Syntetisk complaint interaktion,2026-01-30T00:00:00+00:00,email
+RB-0135,thank_you,Syntetisk thank you interaktion,2026-02-12T00:00:00+00:00,letter
+RB-0136,complaint,Syntetisk complaint interaktion,2024-10-05T00:00:00+00:00,letter
+RB-0137,phone_call,Syntetisk phone call interaktion,2024-05-21T00:00:00+00:00,phone
+RB-0137,thank_you,Syntetisk thank you interaktion,2025-02-06T00:00:00+00:00,phone
+RB-0137,email,Syntetisk email interaktion,2024-03-17T00:00:00+00:00,letter
+RB-0137,email,Syntetisk email interaktion,2024-08-02T00:00:00+00:00,email
+RB-0138,complaint,Syntetisk complaint interaktion,2025-04-22T00:00:00+00:00,phone
+RB-0138,phone_call,Syntetisk phone call interaktion,2025-08-29T00:00:00+00:00,phone
+RB-0138,phone_call,Syntetisk phone call interaktion,2026-07-12T00:00:00+00:00,email
+RB-0139,phone_call,Syntetisk phone call interaktion,2024-06-13T00:00:00+00:00,email
+RB-0139,phone_call,Syntetisk phone call interaktion,2026-11-11T00:00:00+00:00,email
+RB-0139,payment_reminder,Syntetisk payment reminder interaktion,2026-08-16T00:00:00+00:00,letter
+RB-0140,payment_reminder,Syntetisk payment reminder interaktion,2026-08-10T00:00:00+00:00,phone
+RB-0140,email,Syntetisk email interaktion,2024-09-26T00:00:00+00:00,email
+RB-0140,thank_you,Syntetisk thank you interaktion,2024-10-20T00:00:00+00:00,letter
+RB-0141,thank_you,Syntetisk thank you interaktion,2024-10-30T00:00:00+00:00,letter
+RB-0142,payment_reminder,Syntetisk payment reminder interaktion,2024-07-12T00:00:00+00:00,letter
+RB-0143,thank_you,Syntetisk thank you interaktion,2024-05-15T00:00:00+00:00,email
+RB-0143,thank_you,Syntetisk thank you interaktion,2025-04-06T00:00:00+00:00,email
+RB-0143,email,Syntetisk email interaktion,2026-09-22T00:00:00+00:00,phone
+RB-0143,thank_you,Syntetisk thank you interaktion,2025-10-17T00:00:00+00:00,phone
+RB-0144,email,Syntetisk email interaktion,2025-04-05T00:00:00+00:00,phone
+RB-0145,thank_you,Syntetisk thank you interaktion,2025-04-30T00:00:00+00:00,letter
+RB-0145,thank_you,Syntetisk thank you interaktion,2026-05-05T00:00:00+00:00,letter
+RB-0145,payment_reminder,Syntetisk payment reminder interaktion,2026-05-30T00:00:00+00:00,phone
+RB-0145,thank_you,Syntetisk thank you interaktion,2026-04-13T00:00:00+00:00,letter
+RB-0146,thank_you,Syntetisk thank you interaktion,2026-01-10T00:00:00+00:00,letter
+RB-0146,thank_you,Syntetisk thank you interaktion,2025-01-14T00:00:00+00:00,phone
+RB-0146,complaint,Syntetisk complaint interaktion,2026-04-15T00:00:00+00:00,letter
+RB-0146,payment_reminder,Syntetisk payment reminder interaktion,2024-10-29T00:00:00+00:00,letter
+RB-0147,phone_call,Syntetisk phone call interaktion,2026-05-14T00:00:00+00:00,letter
+RB-0147,payment_reminder,Syntetisk payment reminder interaktion,2026-11-04T00:00:00+00:00,email
+RB-0148,payment_reminder,Syntetisk payment reminder interaktion,2026-02-09T00:00:00+00:00,phone
+RB-0148,payment_reminder,Syntetisk payment reminder interaktion,2026-07-13T00:00:00+00:00,phone
+RB-0148,phone_call,Syntetisk phone call interaktion,2026-10-27T00:00:00+00:00,email
+RB-0149,thank_you,Syntetisk thank you interaktion,2025-02-06T00:00:00+00:00,letter
+RB-0150,payment_reminder,Syntetisk payment reminder interaktion,2025-02-07T00:00:00+00:00,phone
+RB-0150,email,Syntetisk email interaktion,2025-07-25T00:00:00+00:00,email
+RB-0151,thank_you,Syntetisk thank you interaktion,2026-01-17T00:00:00+00:00,letter
+RB-0151,thank_you,Syntetisk thank you interaktion,2024-03-24T00:00:00+00:00,email
+RB-0151,thank_you,Syntetisk thank you interaktion,2025-12-12T00:00:00+00:00,email
+RB-0152,thank_you,Syntetisk thank you interaktion,2025-10-22T00:00:00+00:00,letter
+RB-0153,phone_call,Syntetisk phone call interaktion,2024-07-02T00:00:00+00:00,letter
+RB-0153,email,Syntetisk email interaktion,2025-02-05T00:00:00+00:00,email
+RB-0153,payment_reminder,Syntetisk payment reminder interaktion,2025-07-23T00:00:00+00:00,phone
+RB-0153,email,Syntetisk email interaktion,2025-08-10T00:00:00+00:00,phone
+RB-0154,thank_you,Syntetisk thank you interaktion,2025-09-19T00:00:00+00:00,phone
+RB-0155,email,Syntetisk email interaktion,2024-05-20T00:00:00+00:00,email
+RB-0155,thank_you,Syntetisk thank you interaktion,2026-03-20T00:00:00+00:00,letter
+RB-0155,complaint,Syntetisk complaint interaktion,2025-07-27T00:00:00+00:00,email
+RB-0156,thank_you,Syntetisk thank you interaktion,2026-08-22T00:00:00+00:00,letter
+RB-0156,phone_call,Syntetisk phone call interaktion,2024-03-27T00:00:00+00:00,email
+RB-0157,thank_you,Syntetisk thank you interaktion,2026-06-08T00:00:00+00:00,email
+RB-0157,payment_reminder,Syntetisk payment reminder interaktion,2026-04-13T00:00:00+00:00,phone
+RB-0157,phone_call,Syntetisk phone call interaktion,2025-04-11T00:00:00+00:00,email
+RB-0158,payment_reminder,Syntetisk payment reminder interaktion,2024-07-19T00:00:00+00:00,letter
+RB-0158,payment_reminder,Syntetisk payment reminder interaktion,2024-04-23T00:00:00+00:00,letter
+RB-0159,email,Syntetisk email interaktion,2025-07-29T00:00:00+00:00,letter
+RB-0159,payment_reminder,Syntetisk payment reminder interaktion,2026-08-13T00:00:00+00:00,letter
+RB-0159,thank_you,Syntetisk thank you interaktion,2024-09-24T00:00:00+00:00,email
+RB-0160,thank_you,Syntetisk thank you interaktion,2024-09-07T00:00:00+00:00,phone
+RB-0160,payment_reminder,Syntetisk payment reminder interaktion,2024-08-25T00:00:00+00:00,letter
+RB-0160,payment_reminder,Syntetisk payment reminder interaktion,2025-06-18T00:00:00+00:00,phone
+RB-0160,payment_reminder,Syntetisk payment reminder interaktion,2025-09-21T00:00:00+00:00,phone
+RB-0161,thank_you,Syntetisk thank you interaktion,2024-08-21T00:00:00+00:00,email
+RB-0162,payment_reminder,Syntetisk payment reminder interaktion,2026-03-05T00:00:00+00:00,email
+RB-0162,thank_you,Syntetisk thank you interaktion,2024-06-21T00:00:00+00:00,letter
+RB-0163,payment_reminder,Syntetisk payment reminder interaktion,2026-07-06T00:00:00+00:00,phone
+RB-0164,payment_reminder,Syntetisk payment reminder interaktion,2024-11-07T00:00:00+00:00,letter
+RB-0164,payment_reminder,Syntetisk payment reminder interaktion,2026-09-06T00:00:00+00:00,letter
+RB-0165,email,Syntetisk email interaktion,2024-11-05T00:00:00+00:00,letter
+RB-0166,email,Syntetisk email interaktion,2024-04-12T00:00:00+00:00,letter
+RB-0166,thank_you,Syntetisk thank you interaktion,2024-04-02T00:00:00+00:00,letter
+RB-0167,email,Syntetisk email interaktion,2026-07-20T00:00:00+00:00,email
+RB-0167,thank_you,Syntetisk thank you interaktion,2024-07-25T00:00:00+00:00,email
+RB-0168,thank_you,Syntetisk thank you interaktion,2026-03-17T00:00:00+00:00,email
+RB-0168,payment_reminder,Syntetisk payment reminder interaktion,2024-06-30T00:00:00+00:00,phone
+RB-0168,email,Syntetisk email interaktion,2026-05-18T00:00:00+00:00,email
+RB-0168,email,Syntetisk email interaktion,2024-12-08T00:00:00+00:00,letter
+RB-0169,payment_reminder,Syntetisk payment reminder interaktion,2026-08-26T00:00:00+00:00,email
+RB-0169,thank_you,Syntetisk thank you interaktion,2026-02-17T00:00:00+00:00,letter
+RB-0170,email,Syntetisk email interaktion,2025-02-13T00:00:00+00:00,phone
+RB-0171,email,Syntetisk email interaktion,2024-04-10T00:00:00+00:00,letter
+RB-0172,payment_reminder,Syntetisk payment reminder interaktion,2024-10-28T00:00:00+00:00,email
+RB-0172,payment_reminder,Syntetisk payment reminder interaktion,2024-03-18T00:00:00+00:00,phone
+RB-0172,email,Syntetisk email interaktion,2026-03-13T00:00:00+00:00,letter
+RB-0173,phone_call,Syntetisk phone call interaktion,2026-02-27T00:00:00+00:00,letter
+RB-0173,payment_reminder,Syntetisk payment reminder interaktion,2026-11-10T00:00:00+00:00,letter
+RB-0173,payment_reminder,Syntetisk payment reminder interaktion,2026-03-21T00:00:00+00:00,letter
+RB-0173,payment_reminder,Syntetisk payment reminder interaktion,2026-06-21T00:00:00+00:00,email
+RB-0174,payment_reminder,Syntetisk payment reminder interaktion,2024-03-07T00:00:00+00:00,email
+RB-0174,email,Syntetisk email interaktion,2026-02-05T00:00:00+00:00,email
+RB-0174,phone_call,Syntetisk phone call interaktion,2024-10-25T00:00:00+00:00,phone
+RB-0175,thank_you,Syntetisk thank you interaktion,2025-08-15T00:00:00+00:00,phone
+RB-0175,complaint,Syntetisk complaint interaktion,2024-12-14T00:00:00+00:00,phone
+RB-0176,complaint,Syntetisk complaint interaktion,2026-05-21T00:00:00+00:00,email
+RB-0176,payment_reminder,Syntetisk payment reminder interaktion,2025-02-09T00:00:00+00:00,email
+RB-0176,thank_you,Syntetisk thank you interaktion,2024-03-18T00:00:00+00:00,phone
+RB-0177,complaint,Syntetisk complaint interaktion,2024-12-26T00:00:00+00:00,letter
+RB-0177,phone_call,Syntetisk phone call interaktion,2026-01-21T00:00:00+00:00,phone
+RB-0178,thank_you,Syntetisk thank you interaktion,2025-01-19T00:00:00+00:00,letter
+RB-0178,thank_you,Syntetisk thank you interaktion,2024-12-24T00:00:00+00:00,letter
+RB-0178,payment_reminder,Syntetisk payment reminder interaktion,2025-03-28T00:00:00+00:00,email
+RB-0178,payment_reminder,Syntetisk payment reminder interaktion,2024-12-08T00:00:00+00:00,letter
+RB-0179,thank_you,Syntetisk thank you interaktion,2024-09-05T00:00:00+00:00,phone
+RB-0179,email,Syntetisk email interaktion,2025-04-23T00:00:00+00:00,phone
+RB-0179,email,Syntetisk email interaktion,2025-12-29T00:00:00+00:00,phone
+RB-0180,email,Syntetisk email interaktion,2026-01-29T00:00:00+00:00,letter
+RB-0180,email,Syntetisk email interaktion,2026-08-28T00:00:00+00:00,email
+RB-0181,thank_you,Syntetisk thank you interaktion,2025-02-10T00:00:00+00:00,email
+RB-0182,thank_you,Syntetisk thank you interaktion,2025-04-17T00:00:00+00:00,phone
+RB-0182,email,Syntetisk email interaktion,2025-08-01T00:00:00+00:00,email
+RB-0183,phone_call,Syntetisk phone call interaktion,2024-03-15T00:00:00+00:00,phone
+RB-0184,thank_you,Syntetisk thank you interaktion,2026-08-09T00:00:00+00:00,letter
+RB-0184,phone_call,Syntetisk phone call interaktion,2025-04-25T00:00:00+00:00,phone
+RB-0184,email,Syntetisk email interaktion,2026-01-28T00:00:00+00:00,phone
+RB-0185,email,Syntetisk email interaktion,2025-04-22T00:00:00+00:00,email
+RB-0185,thank_you,Syntetisk thank you interaktion,2024-09-22T00:00:00+00:00,letter
+RB-0186,phone_call,Syntetisk phone call interaktion,2026-02-06T00:00:00+00:00,phone
+RB-0186,email,Syntetisk email interaktion,2026-04-02T00:00:00+00:00,phone
+RB-0186,email,Syntetisk email interaktion,2026-01-23T00:00:00+00:00,phone
+RB-0187,email,Syntetisk email interaktion,2026-01-21T00:00:00+00:00,letter
+RB-0187,complaint,Syntetisk complaint interaktion,2024-04-06T00:00:00+00:00,letter
+RB-0187,email,Syntetisk email interaktion,2024-08-30T00:00:00+00:00,letter
+RB-0187,payment_reminder,Syntetisk payment reminder interaktion,2025-05-18T00:00:00+00:00,letter
+RB-0188,thank_you,Syntetisk thank you interaktion,2024-05-24T00:00:00+00:00,email
+RB-0188,thank_you,Syntetisk thank you interaktion,2024-04-19T00:00:00+00:00,letter
+RB-0189,email,Syntetisk email interaktion,2024-06-18T00:00:00+00:00,email
+RB-0189,email,Syntetisk email interaktion,2026-08-05T00:00:00+00:00,phone
+RB-0189,email,Syntetisk email interaktion,2025-04-26T00:00:00+00:00,email
+RB-0190,phone_call,Syntetisk phone call interaktion,2025-09-20T00:00:00+00:00,email
+RB-0191,complaint,Syntetisk complaint interaktion,2026-05-27T00:00:00+00:00,email
+RB-0191,email,Syntetisk email interaktion,2026-04-16T00:00:00+00:00,letter
+RB-0192,phone_call,Syntetisk phone call interaktion,2025-07-22T00:00:00+00:00,letter
+RB-0192,payment_reminder,Syntetisk payment reminder interaktion,2024-12-27T00:00:00+00:00,phone
+RB-0193,email,Syntetisk email interaktion,2025-08-23T00:00:00+00:00,phone
+RB-0193,email,Syntetisk email interaktion,2026-04-27T00:00:00+00:00,letter
+RB-0193,email,Syntetisk email interaktion,2024-12-13T00:00:00+00:00,letter
+RB-0193,payment_reminder,Syntetisk payment reminder interaktion,2025-08-03T00:00:00+00:00,phone
+RB-0194,phone_call,Syntetisk phone call interaktion,2026-06-15T00:00:00+00:00,email
+RB-0194,thank_you,Syntetisk thank you interaktion,2025-08-11T00:00:00+00:00,email
+RB-0194,complaint,Syntetisk complaint interaktion,2026-03-22T00:00:00+00:00,phone
+RB-0194,thank_you,Syntetisk thank you interaktion,2026-11-27T00:00:00+00:00,letter
+RB-0195,thank_you,Syntetisk thank you interaktion,2024-11-01T00:00:00+00:00,letter
+RB-0195,thank_you,Syntetisk thank you interaktion,2024-09-17T00:00:00+00:00,phone
+RB-0195,thank_you,Syntetisk thank you interaktion,2024-07-22T00:00:00+00:00,letter
+RB-0196,thank_you,Syntetisk thank you interaktion,2026-07-03T00:00:00+00:00,phone
+RB-0197,phone_call,Syntetisk phone call interaktion,2026-09-11T00:00:00+00:00,email
+RB-0198,thank_you,Syntetisk thank you interaktion,2025-02-21T00:00:00+00:00,letter
+RB-0198,phone_call,Syntetisk phone call interaktion,2026-05-25T00:00:00+00:00,email
+RB-0199,phone_call,Syntetisk phone call interaktion,2025-04-21T00:00:00+00:00,email
+RB-0199,email,Syntetisk email interaktion,2024-10-18T00:00:00+00:00,letter
+RB-0199,complaint,Syntetisk complaint interaktion,2024-12-11T00:00:00+00:00,phone
+RB-0199,email,Syntetisk email interaktion,2025-06-23T00:00:00+00:00,letter
+RB-0200,email,Syntetisk email interaktion,2025-07-15T00:00:00+00:00,letter
+RB-0200,email,Syntetisk email interaktion,2024-08-09T00:00:00+00:00,letter
+RB-0200,payment_reminder,Syntetisk payment reminder interaktion,2024-04-28T00:00:00+00:00,phone
+RB-0001,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0001,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0001,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0001,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0009,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0009,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0009,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0009,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0019,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0019,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0019,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0019,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0027,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0027,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0027,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0027,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0036,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0036,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0036,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0036,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0045,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0045,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0045,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0045,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0055,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0055,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0055,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0055,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0062,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0062,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0062,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0062,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0071,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0071,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0071,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0071,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0079,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0079,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0079,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0079,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0087,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0087,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0087,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0087,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0095,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0095,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0095,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0095,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0122,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0122,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0122,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0122,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0129,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0129,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0129,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0129,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0136,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0136,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0136,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0136,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0143,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0143,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0143,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0143,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0150,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0150,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0150,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0150,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0157,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0157,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0157,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0157,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0164,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0164,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0164,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0164,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0171,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0171,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0171,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0171,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0178,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0178,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0178,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0178,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0185,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0185,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0185,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0185,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0192,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0192,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0192,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0192,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system
+RB-0199,payment_failed,Syntetisk demo: betaling blev afvist,2026-11-26 10:00:00,system
+RB-0199,payment_declined,Syntetisk demo: endnu en afvist betaling,2026-12-05 10:00:00,system
+RB-0199,donation_amount_changed,Syntetisk demo: donorens donationsbeløb blev reduceret,2026-12-09 10:00:00,system
+RB-0199,payment_reminder,Syntetisk demo: betalingspåmindelse efter afvisning,2026-12-11 10:00:00,system

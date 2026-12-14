@@ -42,5 +42,16 @@ services:
       db:
         condition: service_healthy
 
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dashboard/Dockerfile
+    container_name: red-barnet-dashboard
+    restart: unless-stopped
+    ports:
+      - "8501:80"
+    depends_on:
+      - api
+
 volumes:
   mysql_data:
