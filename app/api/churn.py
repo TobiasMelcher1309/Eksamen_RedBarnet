@@ -2,11 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
+from app.core.security import require_api_key
 from app.database.connection import get_db
+from app.machine_learning.churn import (
+    MODEL_VERSION,
+    calculate_predictions,
+    train_churn_model,
+)
 from app.models import ChurnResult
 from app.schemas.churn import ChurnOverviewRead, ChurnTrainingRead
-from app.security import require_api_key
-from app.services.churn import MODEL_VERSION, calculate_predictions, train_churn_model
 
 router = APIRouter(
     prefix="/api/churn",

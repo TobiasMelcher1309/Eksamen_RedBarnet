@@ -1,5 +1,5 @@
+from app.machine_learning.churn import _risk_level
 from app.main import app
-from app.services.churn import _risk_level
 
 
 def test_churn_routes_are_registered() -> None:
