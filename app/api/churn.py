@@ -9,7 +9,7 @@ router = APIRouter(prefix="/api/churn", tags=["Churn prediction"])
 
 
 @router.post("/train", response_model=ChurnTrainingRead)
-def train_model(db: Session = Depends(get_db)) -> dict:
+def train_model(db: Session = Depends(get_db)) -> dict:  # noqa: B008
     """Train and evaluate the demo model using labelled synthetic donor history."""
     try:
         _, metrics = train_churn_model(db)
@@ -26,7 +26,7 @@ def train_model(db: Session = Depends(get_db)) -> dict:
 
 
 @router.get("/predictions", response_model=ChurnOverviewRead)
-def get_predictions(db: Session = Depends(get_db)) -> dict:
+def get_predictions(db: Session = Depends(get_db)) -> dict:  # noqa: B008
     """Calculate churn probabilities for all donors and save a result history."""
     try:
         metrics, predictions = calculate_predictions(db)
