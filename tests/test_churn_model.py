@@ -1,11 +1,11 @@
 from datetime import date, datetime, timedelta
 
+from app.database.base import Base
+from app.services.churn import calculate_predictions, train_churn_model
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from app.database.base import Base
 from app.models import Agreement, Donation, Donor, Interaction
-from app.services.churn import calculate_predictions, train_churn_model
 
 
 def make_demo_database() -> tuple[object, Session]:

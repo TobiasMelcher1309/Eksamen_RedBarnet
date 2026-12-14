@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
@@ -16,7 +18,7 @@ router = APIRouter(
 
 
 @router.post("/train", response_model=ChurnTrainingRead)
-def train_model(db: Session = Depends(get_db)) -> dict:
+def train_model(db: Annotated[Session, Depends(get_db)]) -> dict:
     """Train and evaluate the demo model using labelled synthetic donor history."""
     try:
         _, metrics = train_churn_model(db)
@@ -33,7 +35,7 @@ def train_model(db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/predictions", response_model=ChurnOverviewRead)
-def create_predictions(db: Session = Depends(get_db)) -> dict:
+def create_predictions(db: Annotated[Session, Depends(get_db)]) -> dict:
     """Calculate predictions and persist a new prediction history."""
     try:
         metrics, predictions = calculate_predictions(db)
@@ -51,16 +53,12 @@ def create_predictions(db: Session = Depends(get_db)) -> dict:
 
 
 @router.get("/predictions", response_model=ChurnOverviewRead)
-def get_predictions(db: Session = Depends(get_db)) -> dict:
+def get_predictions(db: Annotated[Session, Depends(get_db)]) -> dict:
     """Read the latest saved prediction per donor without changing data."""
-    latest_ids = (
-        select(
-            ChurnResult.donor_id,
-            func.max(ChurnResult.id).label("latest_id"),
-        )
-        .group_by(ChurnResult.donor_id)
-        .subquery()
-    )
+    latest_ids = select(
+        ChurnResult.donor_id,
+        func.max(ChurnResult.id).label("latest_id"),
+    ).group_by(ChurnResult.donor_id).subquery()
     statement = (
         select(ChurnResult)
         .join(latest_ids, ChurnResult.id == latest_ids.c.latest_id)
