@@ -13,26 +13,32 @@ Backend- og databaseprojekt til Red Barnets churn-prototype.
 
 ## Projektstruktur
 
+Projektet er organiseret efter ansvar. Applikationskoden ligger samlet i `app/`, mens
+API, machine learning, database, datamodeller og fælles konfiguration er adskilt i
+underpakker. Test, syntetiske data og GitHub Actions ligger i deres egne mapper.
+
 ```text
 EksamenKode/
-├── app/
-│   ├── api/             # API-endpoints
-│   ├── database/        # Engine, sessioner og tabeloprettelse
-│   ├── models/          # SQLAlchemy-databasemodeller
-│   ├── schemas/         # Pydantic-schemas (API-kontrakter)
-│   ├── services/        # Forretningslogik
-│   ├── config.py        # Miljøkonfiguration
-│   └── main.py          # FastAPI-applikation
-├── data/                # Lokale, ikke-følsomme testdata
-├── scripts/             # Engangsscripts og dataimport
-├── tests/               # Automatiske tests
-├── .github/workflows/   # CI-workflows
-├── Dockerfile
-├── docker-compose.yml
-├── Makefile
-├── pyproject.toml
-└── requirements*.txt
+├── app/                         # Selve backend-applikationen
+│   ├── api/                     # FastAPI-endpoints
+│   ├── core/                    # Konfiguration og API-sikkerhed
+│   ├── database/                # Databaseforbindelse og tabeloprettelse
+│   ├── machine_learning/        # Churn-model, træning og SHAP-forklaringer
+│   ├── models/                  # SQLAlchemy-datamodeller
+│   ├── schemas/                 # Pydantic API-schemas
+│   └── main.py                  # FastAPI-applikationens startpunkt
+├── data/                        # Syntetiske CSV-demodata
+├── scripts/                     # Dataimport og hjælpeværktøjer
+├── tests/                       # Automatiske tests
+├── .github/workflows/           # GitHub Actions CI-pipeline
+├── Dockerfile                   # API-container
+├── docker-compose.yml           # Lokal API- og MySQL-opstart
+├── Makefile                     # Genveje til udviklingskommandoer
+├── pyproject.toml               # Ruff- og pytest-konfiguration
+├── requirements.txt             # Applikationsafhængigheder
+└── requirements-dev.txt         # Udviklings- og testafhængigheder
 ```
+
 
 ## 1. Første opsætning
 
@@ -152,9 +158,10 @@ Træning og evaluering:
 
 Se churn-forudsigelser for alle donorer:
 
-- `GET http://localhost:8000/api/churn/predictions`
-- Endpointet beregner en sandsynlighed, risikoniveau og forklarende signaler for hver
-  donor og gemmer resultatet i `churn_results`.
+- `POST http://localhost:8000/api/churn/predictions` beregner nye churn-sandsynligheder,
+  risikoniveauer og SHAP-forklaringer og gemmer resultaterne i `churn_results`.
+- `GET http://localhost:8000/api/churn/predictions` henter de senest gemte resultater
+  uden at genberegne modellen eller ændre databasen.
 
 Risikoniveauerne er demo-grænser: lav under 35 %, middel fra 35 % til under 65 %,
 høj fra 65 %.

@@ -4,8 +4,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.database.base import Base
+from app.machine_learning.churn import calculate_predictions, train_churn_model
 from app.models import Agreement, Donation, Donor, Interaction
-from app.services.churn import calculate_predictions, train_churn_model
 
 
 def make_demo_database() -> tuple[object, Session]:
