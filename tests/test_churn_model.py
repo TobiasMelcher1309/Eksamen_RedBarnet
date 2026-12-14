@@ -1,12 +1,10 @@
 from datetime import date, datetime, timedelta
 
 from app.database.base import Base
+from app.models import Agreement, Donation, Donor, Interaction
 from app.services.churn import calculate_predictions, train_churn_model
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
-
-from app.models import Agreement, Donation, Donor, Interaction
-
 
 def make_demo_database() -> tuple[object, Session]:
     engine = create_engine("sqlite:///:memory:")

@@ -14,7 +14,6 @@ class Settings:
     db_name: str = os.getenv("DB_NAME", "red_barnet_churn")
     db_user: str = os.getenv("DB_USER", "red_barnet_api")
     db_password: str = os.getenv("DB_PASSWORD", "")
-    api_key: str = os.getenv("API_KEY", "")
 
     @property
     def database_url(self) -> URL:

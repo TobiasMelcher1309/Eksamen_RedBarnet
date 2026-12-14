@@ -7,9 +7,8 @@ from pathlib import Path
 
 from app.database.connection import SessionLocal
 from app.database.init_db import init_db
-from sqlalchemy import select
-
 from app.models import Agreement, Donation, Donor, Interaction
+from sqlalchemy import select
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"

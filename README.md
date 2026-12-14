@@ -44,7 +44,7 @@ Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-Ret adgangskoderne i `.env`, så de stemmer med jeres lokale opsætning. Opret også en unik `API_KEY` på mindst 32 tegn (fx med kommandoen `python -c "import secrets; print(secrets.token_urlsafe(32))"`). Brug samme nøgle i de klienter, der skal kalde API’et. Del aldrig nøglen. Hvis MySQL-containeren allerede er initialiseret, skal I beholde de eksisterende databaseoplysninger. MySQL's initialiseringsvariabler ændrer ikke automatisk brugere/adgangskoder i et eksisterende volume.
+Ret adgangskoderne i `.env`, så de stemmer med jeres lokale opsætning. Hvis MySQL-containeren allerede er initialiseret, skal I beholde de eksisterende databaseoplysninger. MySQL's initialiseringsvariabler ændrer ikke automatisk brugere/adgangskoder i et eksisterende volume.
 
 ## 2. Start database og API
 
@@ -182,33 +182,3 @@ Churn-predictions indeholder nu SHAP-baserede forklaringer for hver donor:
 SHAP-værdierne er bidrag til modellens churn-output (sandsynlighedsskala), ikke selvstændige sandsynligheder. Positive og negative SHAP-værdier forklarer modellens beregning; de er ikke årsagsforklaringer. SHAP-beregningen bruger samme Random Forest-model som prediction-endpointet og et background-sæt af donorfeatures.
 
 Efter opdateringen skal API-containeren bygges igen med `docker compose up -d --build`.
-
-
-## 9. API-sikkerhed og HTTP-metoder
-
-Alle `/api/*`-endpoints kræver nu en API-nøgle i HTTP-headeren `X-API-Key`.
-Nøglen læses fra miljøvariablen `API_KEY` og sendes videre til API-containeren
-via Docker Compose. `/health` og `/health/database` er fortsat offentlige
-health-checks og bør ikke returnere donoroplysninger.
-
-Eksempel på kald med PowerShell:
-
-```powershell
-$headers = @{ "X-API-Key" = "DIN_API_NOEGLE" }
-Invoke-RestMethod -Uri "http://localhost:8000/api/donors" -Headers $headers
-```
-
-API'et bruger HTTP-metoderne således:
-- `GET` læser data og skal ikke starte beregninger eller ændre databasen.
-- `POST /api/churn/train` træner og evaluerer modellen.
-- `POST /api/churn/predictions` beregner og gemmer nye forudsigelser.
-- `GET /api/churn/predictions` læser senest gemte resultater.
-
-Manglende eller forkert API-nøgle giver HTTP 401. Hvis `API_KEY` ikke er
-konfigureret eller er kortere end 32 tegn, afviser API'et beskyttede kald med
-HTTP 503. Nøglen skal opbevares som en hemmelighed og må ikke hardcodes i
-frontend, Git eller Power BI-rapporter, der deles offentligt.
-
-Bemærk: API-nøglen er en enkel adgangskontrol til prototypen. En løsning med
-rigtige donoroplysninger bør desuden have brugeridentiteter, rollebaseret adgang,
-TLS, audit-logning, nøgle-rotation og en dokumenteret GDPR-/sikkerhedsmodel.

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class ChurnTrainingRead(BaseModel):
@@ -20,9 +20,9 @@ class ChurnPredictionRead(BaseModel):
     donor_name: str
     churn_probability: float
     risk_level: str
-    positive_factors: list[dict] = Field(default_factory=list)
-    negative_factors: list[dict] = Field(default_factory=list)
-    shap_base_value: float = 0.0
+    positive_factors: list[dict]
+    negative_factors: list[dict]
+    shap_base_value: float
     model_version: str
     calculated_at: datetime
 
