@@ -53,10 +53,14 @@ def create_predictions(db: Session = Depends(get_db)) -> dict:
 @router.get("/predictions", response_model=ChurnOverviewRead)
 def get_predictions(db: Session = Depends(get_db)) -> dict:
     """Read the latest saved prediction per donor without changing data."""
-    latest_ids = select(
-        ChurnResult.donor_id,
-        func.max(ChurnResult.id).label("latest_id"),
-    ).group_by(ChurnResult.donor_id).subquery()
+    latest_ids = (
+        select(
+            ChurnResult.donor_id,
+            func.max(ChurnResult.id).label("latest_id"),
+        )
+        .group_by(ChurnResult.donor_id)
+        .subquery()
+    )
     statement = (
         select(ChurnResult)
         .join(latest_ids, ChurnResult.id == latest_ids.c.latest_id)
