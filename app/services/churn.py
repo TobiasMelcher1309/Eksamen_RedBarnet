@@ -1,11 +1,11 @@
 """Small, explainable demo churn model trained on the bundled synthetic data."""
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 import numpy as np
+import shap
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
-import shap
 from sklearn.model_selection import train_test_split
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -245,7 +245,7 @@ def calculate_predictions(db: Session) -> tuple[dict[str, float | int], list[dic
         shap_base, positive_factors, negative_factors = _shap_explanation(
             model, vector, background
         )
-        calculated_at = datetime.now(timezone.utc)
+        calculated_at = datetime.now(UTC)
         explanation_parts = [
             f"{item['label']} ({item['shap_value']:+.3f})"
             for item in positive_factors + negative_factors

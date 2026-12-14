@@ -3,7 +3,7 @@ from app.services.churn import _risk_level
 
 
 def test_churn_routes_are_registered() -> None:
-    paths = {route.path for route in app.routes}
+    paths = set(app.openapi()["paths"])
     assert "/api/churn/train" in paths
     assert "/api/churn/predictions" in paths
 
