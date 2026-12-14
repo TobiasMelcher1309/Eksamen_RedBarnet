@@ -31,9 +31,9 @@ def test_api_endpoint_requires_configured_key(monkeypatch) -> None:
 
 def test_churn_predictions_has_read_and_write_routes() -> None:
     routes = {
-        (route.path, method)
-        for route in app.routes
-        for method in getattr(route, "methods", set())
+        (path, method.upper())
+        for path, operations in app.openapi()["paths"].items()
+        for method in operations
     }
     assert ("/api/churn/predictions", "GET") in routes
     assert ("/api/churn/predictions", "POST") in routes

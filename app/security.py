@@ -10,7 +10,7 @@ from app.config import settings
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 
-def require_api_key(api_key: str | None = Depends(api_key_header)) -> None:
+def require_api_key(api_key: str | None = Depends(api_key_header)) -> None:  # noqa: B008
     """Reject requests unless a configured API key is supplied correctly."""
     expected_key = settings.api_key
     if not expected_key or len(expected_key) < 32:
