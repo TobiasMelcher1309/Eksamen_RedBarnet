@@ -5,8 +5,13 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.models import Donor
 from app.schemas.donor import DonorRead
+from app.security import require_api_key
 
-router = APIRouter(prefix="/api/donors", tags=["Donors"])
+router = APIRouter(
+    prefix="/api/donors",
+    tags=["Donors"],
+    dependencies=[Depends(require_api_key)],
+)
 
 
 @router.get("", response_model=list[DonorRead])
