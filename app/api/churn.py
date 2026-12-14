@@ -9,7 +9,7 @@ from app.machine_learning.churn import (
     calculate_predictions,
     train_churn_model,
 )
-from app.models import ChurnResult
+from app.models import ChurnResult, Donor
 from app.schemas.churn import ChurnOverviewRead, ChurnTrainingRead
 
 router = APIRouter(
@@ -30,7 +30,8 @@ def train_model(db: Session = Depends(get_db)) -> dict:  # noqa: B008
         **metrics,
         "model_version": MODEL_VERSION,
         "note": (
-            "Evaluering på et lille syntetisk datasæt. Resultaterne demonstrerer "
+            "Evaluering på syntetiske historiske donorforløb. "
+            "Resultaterne demonstrerer "
             "teknikken og er ikke dokumentation for præcision på rigtige donorer."
         ),
     }
@@ -47,7 +48,7 @@ def create_predictions(db: Session = Depends(get_db)) -> dict:  # noqa: B008
         predictions,
         note=(
             f"Demo-model {MODEL_VERSION}. Træningsgrundlag: "
-            f"{metrics['training_records']} syntetiske donorer. "
+            f"{metrics['training_records']} syntetiske historiske træningsrecords. "
             "Sandsynlighederne er illustrative og må ikke bruges til beslutninger "
             "om virkelige donorer."
         ),
@@ -68,6 +69,8 @@ def get_predictions(db: Session = Depends(get_db)) -> dict:  # noqa: B008
     statement = (
         select(ChurnResult)
         .join(latest_ids, ChurnResult.id == latest_ids.c.latest_id)
+        .join(Donor, Donor.id == ChurnResult.donor_id)
+        .where(Donor.status == "active")
         .options(joinedload(ChurnResult.donor))
         .order_by(ChurnResult.score.desc())
     )

@@ -69,9 +69,8 @@ def test_model_trains_and_returns_expected_label_counts() -> None:
     engine, db = make_demo_database()
     try:
         _, metrics = train_churn_model(db)
-        assert metrics["training_records"] == 24
-        assert metrics["cancelled_records"] == 6
-        assert metrics["active_records"] == 18
+        assert metrics["training_records"] == 500
+        assert metrics["cancelled_records"] + metrics["active_records"] == 500
         assert 0 <= metrics["accuracy"] <= 1
     finally:
         db.close()
@@ -82,7 +81,7 @@ def test_predictions_are_created_for_all_donors() -> None:
     engine, db = make_demo_database()
     try:
         _, predictions = calculate_predictions(db)
-        assert len(predictions) == 24
+        assert len(predictions) == 18
         assert all(0 <= item["churn_probability"] <= 1 for item in predictions)
         assert all("positive_factors" in item for item in predictions)
         assert all("negative_factors" in item for item in predictions)

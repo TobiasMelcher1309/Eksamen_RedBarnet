@@ -27,11 +27,13 @@ EksamenKode/
 │   ├── models/                  # SQLAlchemy-datamodeller
 │   ├── schemas/                 # Pydantic API-schemas
 │   └── main.py                  # FastAPI-applikationens startpunkt
+├── Dashboard/                  # Medarbejder-dashboard (HTML/CSS/JavaScript)
 ├── data/                        # Syntetiske CSV-demodata
 ├── scripts/                     # Dataimport og hjælpeværktøjer
 ├── tests/                       # Automatiske tests
 ├── .github/workflows/           # GitHub Actions CI-pipeline
 ├── Dockerfile                   # API-container
+├── Dashboard/Dockerfile         # Nginx-container til dashboardet
 ├── docker-compose.yml           # Lokal API- og MySQL-opstart
 ├── Makefile                     # Genveje til udviklingskommandoer
 ├── pyproject.toml               # Ruff- og pytest-konfiguration
@@ -39,6 +41,23 @@ EksamenKode/
 └── requirements-dev.txt         # Udviklings- og testafhængigheder
 ```
 
+
+## Medarbejder-dashboard
+
+Projektet indeholder et separat HTML/CSS/JavaScript-dashboard i `Dashboard/`. Dashboardet
+henter donor- og churn-data gennem FastAPI, som igen læser fra MySQL. API-nøglen
+bruges kun på dashboardets serverside og sendes ikke til browseren.
+
+Start alle services med:
+
+```powershell
+docker compose up -d --build
+```
+
+Åbn dashboardet på http://localhost:8501. Indtast API_KEY fra `.env` i dashboardets forbindelsesfelt. Dashboardet viser donoroversigt,
+risikofordeling, søgning/filtrering, donorprofil og en fane til at starte ny
+churn-beregning eller modeltræning. Første gang skal der køres en churn-analyse,
+for at risikofordelingen kan vises.
 
 ## 1. Første opsætning
 
@@ -109,7 +128,7 @@ Brug kun syntetiske/fiktive donoroplysninger i udviklingsmiljøet. Beskyt `.env`
 
 ## 6. Indlæs fiktive demo-data
 
-Projektet indeholder 100 fiktive donorer samt tilhørende donationer, aftaler og interaktioner. Alle navne, kontaktoplysninger og hændelser er syntetiske og må kun bruges til demo/test.
+Projektet indeholder 200 fiktive donorer samt tilhørende donationer, aftaler og interaktioner. ML-modellen trænes separat på 500 syntetiske historiske donorforløb. Alle navne, kontaktoplysninger og hændelser er syntetiske og må kun bruges til demo/test.
 
 Når Docker-containere kører, og tabellerne er oprettet, kør fra projektmappen:
 
@@ -117,7 +136,7 @@ Når Docker-containere kører, og tabellerne er oprettet, kør fra projektmappen
 docker compose exec api python -m scripts.import_synthetic_data
 ```
 
-Importen er sikker at gentage: eksisterende donor-ID'er springes over. Kontrollér resultatet i API-dokumentationen på http://localhost:8000/docs.
+Importen er sikker at gentage: eksisterende donor-ID'er genbruges, og manglende donations- og interaktionshændelser tilføjes uden at duplikere allerede importerede rækker. Kontrollér resultatet i API-dokumentationen på http://localhost:8000/docs.
 
 Nye endpoints:
 
@@ -141,6 +160,8 @@ aktive og opsagte aftaler ud fra adfærd og historik, fx:
 - tid siden seneste donation
 - antal interaktioner og tid siden seneste kontakt
 - registrerede klager og betalingspåmindelser
+- ændringer i donationsbeløb og udvikling i de seneste donationer
+- antal afviste betalinger og ændringer i donationsaftaler (både historiske aftaler og registrerede ændringsinteraktioner)
 - donorens anciennitet og donationsfrekvens
 
 ### Kør modellen
@@ -168,13 +189,13 @@ høj fra 65 %.
 
 ### Vigtig faglig afgrænsning
 
-Datasættet indeholder 100 syntetiske donorer, hvor 17 aftaler er markeret som
-opsagte og 83 som aktive. Det giver os labels, som modellen kan trænes på, og gør
+Datasættet indeholder 200 syntetiske donorer, hvor 37 donorer er markeret som
+opsagte og 163 som aktive. Det giver os labels, som modellen kan trænes på, og gør
 det muligt at demonstrere hele ML-flowet uden adgang til Red Barnets rigtige data.
 
 Det er en prototype og ikke en valideret churn-model. Dataene er små og kunstigt
 genererede, og mønstrene i dem er ikke dokumentation for faktisk donoradfærd.
-Evalueringstallene fra et lille holdout-sæt er derfor kun tekniske demonstrationsmål.
+Træningsdataene indeholder overlappende og støjfyldte sammenhænge mellem adfærd og churn-label, så modellen ikke kan løse opgaven ved at følge én fast regel. Evalueringstallene fra et lille holdout-sæt er derfor kun tekniske demonstrationsmål.
 En rigtig model kræver flere historiske observationer, en klart defineret
 forudsigelseshorisont og validering på data, som modellen ikke har set før.
 

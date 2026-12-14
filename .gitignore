@@ -22,3 +22,6 @@ Thumbs.db
 
 # Logs
 *.log
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+Dashboard/.streamlit/secrets.toml

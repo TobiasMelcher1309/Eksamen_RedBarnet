@@ -1,6 +1,8 @@
 """Small, explainable demo churn model trained on the bundled synthetic data."""
 
+import csv
 from datetime import UTC, date, datetime
+from pathlib import Path
 
 import numpy as np
 import shap
@@ -12,7 +14,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.models import ChurnResult, Donor
 
-MODEL_VERSION = "synthetic-random-forest-v1-shap"
+MODEL_VERSION = "synthetic-random-forest-v4-noisy-500"
 FEATURE_LABELS = {
     "tenure_months": "Lang donorhistorik",
     "regular_amount": "Fast donationsbeløb",
@@ -25,6 +27,10 @@ FEATURE_LABELS = {
     "days_since_last_interaction": "Dage siden seneste interaktion",
     "complaint_count": "Registrerede klager",
     "payment_reminder_count": "Betalingspåmindelser",
+    "donation_amount_change_pct": "Ændring i donationsbeløb",
+    "recent_donation_trend": "Udvikling i seneste donationer",
+    "failed_payment_count": "Afviste betalinger",
+    "agreement_change_count": "Ændringer i donationsaftale",
 }
 
 FEATURE_NAMES = [
@@ -39,6 +45,10 @@ FEATURE_NAMES = [
     "days_since_last_interaction",
     "complaint_count",
     "payment_reminder_count",
+    "donation_amount_change_pct",
+    "recent_donation_trend",
+    "failed_payment_count",
+    "agreement_change_count",
 ]
 
 
@@ -62,6 +72,47 @@ def donor_features(donor: Donor, today: date | None = None) -> dict[str, float]:
     last_interaction = max((item.occurred_at for item in interactions), default=None)
     donor_since = donor.donor_since
     tenure_days = max((reference_date - donor_since).days, 0) if donor_since else 0
+    ordered_amounts = amounts.tolist()
+    amount_change_pct = (
+        (ordered_amounts[-1] - ordered_amounts[0]) / ordered_amounts[0]
+        if len(ordered_amounts) >= 2 and ordered_amounts[0] > 0
+        else 0.0
+    )
+    recent_mean = float(np.mean(ordered_amounts[-3:])) if ordered_amounts else 0.0
+    previous_mean = (
+        float(np.mean(ordered_amounts[-6:-3]))
+        if len(ordered_amounts) >= 6
+        else (
+            float(np.mean(ordered_amounts[:-1]))
+            if len(ordered_amounts) >= 2
+            else recent_mean
+        )
+    )
+    recent_trend = (
+        (recent_mean - previous_mean) / previous_mean if previous_mean > 0 else 0.0
+    )
+    interaction_types = [item.interaction_type.lower() for item in interactions]
+    agreements = sorted(
+        donor.agreements,
+        key=lambda item: item.start_date or date.min,
+    )
+    agreement_history_changes = sum(
+        1
+        for previous, current in zip(agreements, agreements[1:], strict=False)
+        if (
+            previous.amount != current.amount
+            or (previous.frequency or "").lower() != (current.frequency or "").lower()
+        )
+    )
+    agreement_change_interactions = sum(
+        item_type
+        in {
+            "agreement_changed",
+            "donation_amount_changed",
+            "payment_frequency_changed",
+        }
+        for item_type in interaction_types
+    )
     return {
         "tenure_months": tenure_days / 30.4375,
         "regular_amount": float(donor.regular_amount or 0),
@@ -78,10 +129,18 @@ def donor_features(donor: Donor, today: date | None = None) -> dict[str, float]:
             sum(item.interaction_type.lower() == "complaint" for item in interactions)
         ),
         "payment_reminder_count": float(
+            sum(item_type == "payment_reminder" for item_type in interaction_types)
+        ),
+        "donation_amount_change_pct": float(np.clip(amount_change_pct, -1.0, 3.0)),
+        "recent_donation_trend": float(np.clip(recent_trend, -1.0, 3.0)),
+        "failed_payment_count": float(
             sum(
-                item.interaction_type.lower() == "payment_reminder"
-                for item in interactions
+                item_type in {"payment_failed", "payment_declined"}
+                for item_type in interaction_types
             )
+        ),
+        "agreement_change_count": float(
+            agreement_history_changes + agreement_change_interactions
         ),
     }
 
@@ -105,43 +164,58 @@ def _label(donor: Donor) -> int | None:
     return None
 
 
-def train_churn_model(
-    db: Session,
-) -> tuple[RandomForestClassifier, dict[str, float | int]]:
+def _load_training_data(db: Session) -> tuple[np.ndarray, np.ndarray]:
+    """Load 500 independent synthetic historical donor records for model training."""
+    training_file = Path(__file__).resolve().parents[2] / "data" / "churn_training.csv"
+    if training_file.exists():
+        with training_file.open(encoding="utf-8-sig", newline="") as file:
+            rows = list(csv.DictReader(file))
+        if len(rows) != 500:
+            raise ValueError(
+                "churn_training.csv skal indeholde præcis 500 træningsrecords."
+            )
+        x = np.array(
+            [[float(row[name]) for name in FEATURE_NAMES] for row in rows], dtype=float
+        )
+        y = np.array([int(row["churn_label"]) for row in rows], dtype=int)
+        return x, y
+
+    # Fallback for isolated unit tests without the bundled project data.
     donors = _load_donors(db)
     labelled = [(donor, _label(donor)) for donor in donors]
     labelled = [(donor, label) for donor, label in labelled if label is not None]
-    if len(labelled) < 20:
-        raise ValueError(
-            "Der skal være mindst 20 donorer med kendt status "
-            "for at træne demo-modellen."
-        )
-
     x = np.array(
-        [[*donor_features(donor).values()] for donor, _ in labelled],
-        dtype=float,
+        [[*donor_features(donor).values()] for donor, _ in labelled], dtype=float
     )
     y = np.array([label for _, label in labelled], dtype=int)
+    return x, y
+
+
+def train_churn_model(
+    db: Session,
+) -> tuple[RandomForestClassifier, dict[str, float | int]]:
+    x, y = _load_training_data(db)
     classes, counts = np.unique(y, return_counts=True)
     if len(classes) != 2 or counts.min() < 2:
         raise ValueError(
-            "Modellen kræver både aktive og opsagte donorer (mindst 2 i hver gruppe)."
+            "Træningsdata skal indeholde både aktive og opsagte donorforløb."
         )
 
     x_train, x_test, y_train, y_test = train_test_split(
         x, y, test_size=0.25, random_state=42, stratify=y
     )
     evaluation_model = RandomForestClassifier(
-        n_estimators=200,
+        n_estimators=180,
         max_depth=5,
-        min_samples_leaf=2,
-        class_weight="balanced",
+        min_samples_leaf=5,
+        max_features=0.8,
+        class_weight="balanced_subsample",
         random_state=42,
     )
     evaluation_model.fit(x_train, y_train)
     predicted = evaluation_model.predict(x_test)
     metrics = {
-        "training_records": int(len(labelled)),
+        "training_records": int(len(y)),
         "cancelled_records": int((y == 1).sum()),
         "active_records": int((y == 0).sum()),
         "accuracy": float(accuracy_score(y_test, predicted)),
@@ -149,12 +223,12 @@ def train_churn_model(
         "recall": float(recall_score(y_test, predicted, zero_division=0)),
         "f1_score": float(f1_score(y_test, predicted, zero_division=0)),
     }
-
     final_model = RandomForestClassifier(
-        n_estimators=200,
+        n_estimators=180,
         max_depth=5,
-        min_samples_leaf=2,
-        class_weight="balanced",
+        min_samples_leaf=5,
+        max_features=0.8,
+        class_weight="balanced_subsample",
         random_state=42,
     )
     final_model.fit(x, y)
@@ -231,11 +305,11 @@ def _shap_explanation(
 
 def calculate_predictions(db: Session) -> tuple[dict[str, float | int], list[dict]]:
     model, metrics = train_churn_model(db)
-    donors = _load_donors(db)
+    donors = [donor for donor in _load_donors(db) if donor.status.lower() == "active"]
     predictions = []
-    background = np.array(
-        [list(donor_features(donor).values()) for donor in donors], dtype=float
-    )
+    background, _ = _load_training_data(db)
+    if len(background) > 100:
+        background = background[:100]
     churn_index = list(model.classes_).index(1)
     for donor in donors:
         feature_values = donor_features(donor)

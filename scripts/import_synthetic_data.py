@@ -50,18 +50,40 @@ def import_data() -> dict[str, int]:
             imported["donors"] += 1
 
         db.flush()
+        existing_donations = {
+            (
+                donation.donor_id,
+                str(donation.amount),
+                donation.donation_date,
+                donation.donation_type,
+                donation.campaign,
+            )
+            for donation in db.scalars(select(Donation)).all()
+        }
         for row in rows("donations.csv"):
-            if row["external_id"] not in new_external_ids:
+            donor = donor_by_external.get(row["external_id"])
+            if donor is None:
+                continue
+            donation_date = date.fromisoformat(row["donation_date"])
+            signature = (
+                donor.id,
+                str(Decimal(row["amount"])),
+                donation_date,
+                row["donation_type"],
+                row["campaign"],
+            )
+            if signature in existing_donations:
                 continue
             db.add(
                 Donation(
-                    donor_id=donor_by_external[row["external_id"]].id,
+                    donor_id=donor.id,
                     amount=Decimal(row["amount"]),
-                    donation_date=date.fromisoformat(row["donation_date"]),
+                    donation_date=donation_date,
                     donation_type=row["donation_type"],
                     campaign=row["campaign"],
                 )
             )
+            existing_donations.add(signature)
             imported["donations"] += 1
 
         for row in rows("agreements.csv"):
@@ -81,18 +103,40 @@ def import_data() -> dict[str, int]:
             )
             imported["agreements"] += 1
 
+        existing_interactions = {
+            (
+                interaction.donor_id,
+                interaction.interaction_type,
+                interaction.occurred_at,
+                interaction.description,
+                interaction.channel,
+            )
+            for interaction in db.scalars(select(Interaction)).all()
+        }
         for row in rows("interactions.csv"):
-            if row["external_id"] not in new_external_ids:
+            donor = donor_by_external.get(row["external_id"])
+            if donor is None:
+                continue
+            occurred_at = datetime.fromisoformat(row["occurred_at"])
+            signature = (
+                donor.id,
+                row["interaction_type"],
+                occurred_at,
+                row["description"],
+                row["channel"],
+            )
+            if signature in existing_interactions:
                 continue
             db.add(
                 Interaction(
-                    donor_id=donor_by_external[row["external_id"]].id,
+                    donor_id=donor.id,
                     interaction_type=row["interaction_type"],
                     description=row["description"],
-                    occurred_at=datetime.fromisoformat(row["occurred_at"]),
+                    occurred_at=occurred_at,
                     channel=row["channel"],
                 )
             )
+            existing_interactions.add(signature)
             imported["interactions"] += 1
         db.commit()
     return imported
