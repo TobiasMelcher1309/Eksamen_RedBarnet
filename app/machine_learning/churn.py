@@ -7,7 +7,14 @@ from pathlib import Path
 import numpy as np
 import shap
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+)
 from sklearn.model_selection import train_test_split
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
@@ -185,7 +192,8 @@ def _load_training_data(db: Session) -> tuple[np.ndarray, np.ndarray]:
     labelled = [(donor, _label(donor)) for donor in donors]
     labelled = [(donor, label) for donor, label in labelled if label is not None]
     x = np.array(
-        [[*donor_features(donor).values()] for donor, _ in labelled], dtype=float
+        [[*donor_features(donor).values()] for donor, _ in labelled],
+        dtype=float,
     )
     y = np.array([label for _, label in labelled], dtype=int)
     return x, y
@@ -214,14 +222,33 @@ def train_churn_model(
     )
     evaluation_model.fit(x_train, y_train)
     predicted = evaluation_model.predict(x_test)
+    tn, fp, fn, tp = confusion_matrix(y_test, predicted, labels=[0, 1]).ravel()
+    specificity = float(tn / (tn + fp)) if (tn + fp) else 0.0
     metrics = {
         "training_records": int(len(y)),
         "cancelled_records": int((y == 1).sum()),
         "active_records": int((y == 0).sum()),
         "accuracy": float(accuracy_score(y_test, predicted)),
+        "balanced_accuracy": float(balanced_accuracy_score(y_test, predicted)),
         "precision": float(precision_score(y_test, predicted, zero_division=0)),
         "recall": float(recall_score(y_test, predicted, zero_division=0)),
+        "specificity": specificity,
         "f1_score": float(f1_score(y_test, predicted, zero_division=0)),
+        "true_negatives": int(tn),
+        "false_positives": int(fp),
+        "false_negatives": int(fn),
+        "true_positives": int(tp),
+        "feature_importance": [
+            {
+                "feature": FEATURE_LABELS[name],
+                "importance": round(float(value), 4),
+            }
+            for name, value in sorted(
+                zip(FEATURE_NAMES, evaluation_model.feature_importances_, strict=True),
+                key=lambda item: item[1],
+                reverse=True,
+            )
+        ],
     }
     final_model = RandomForestClassifier(
         n_estimators=180,

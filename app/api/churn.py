@@ -31,8 +31,8 @@ def train_model(db: Session = Depends(get_db)) -> dict:  # noqa: B008
         "model_version": MODEL_VERSION,
         "note": (
             "Evaluering på syntetiske historiske donorforløb. "
-            "Resultaterne demonstrerer "
-            "teknikken og er ikke dokumentation for præcision på rigtige donorer."
+            "Resultaterne demonstrerer teknikken og er ikke dokumentation "
+            "for præcision på rigtige donorer."
         ),
     }
 
