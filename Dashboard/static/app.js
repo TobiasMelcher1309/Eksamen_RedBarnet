@@ -44,7 +44,15 @@
     $('lastUpdated').textContent = `Opdateret ${new Date().toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}`;
     $('authPanel').classList.add('connected');
   }
-  function renderAll(note) { renderKpis(); renderChart(); renderDonors(); renderInactive(); renderWorkflowCases(); $('modelNote').textContent=note; }
+  function renderAll(note) {
+    renderKpis(); renderChart(); renderInactive(); renderWorkflowCases();
+    if (!selectedDonorId || !donors.some(d => Number(d.id) === Number(selectedDonorId))) {
+      selectedDonorId = donors.find(d => String(d.status).toLowerCase() === 'active')?.id ?? null;
+    }
+    renderDonors();
+    if (selectedDonorId != null) selectDonor(Number(selectedDonorId));
+    $('modelNote').textContent=note;
+  }
   function renderKpis() {
     const active = donors.filter(d => String(d.status).toLowerCase()==='active');
     const scored = active.map(d=>predictionFor(d.id)).filter(Boolean);
@@ -86,18 +94,46 @@
     $('donorRows').querySelectorAll('tr[data-id]').forEach(row=>row.addEventListener('click',()=>selectDonor(Number(row.dataset.id))));
   }
   function selectDonor(id) {
-    selectedDonorId=id; const d=donors.find(x=>Number(x.id)===id); const p=predictionFor(id); if(!d)return;
+    selectedDonorId=id;
+    const d=donors.find(x=>Number(x.id)===id);
+    const p=predictionFor(id);
+    if(!d)return;
     const s=score(p);
+    const isActive=String(d.status).toLowerCase()==='active';
+    const activeCase=workflowCases.find(c=>Number(c.donor_id)===Number(id)&&['open','in_progress'].includes(c.status));
     const actionText = p?.risk_level === 'high'
-      ? 'Prioritér personlig kontakt. Undersøg betalingsproblemer og om donationsaftalen stadig passer.'
+      ? 'Prioritér personlig kontakt. Undersøg betalingsproblemer, ændringer i donationsønsker og om aftalen stadig passer.'
       : p?.risk_level === 'medium'
         ? 'Overvej en venlig opfølgning og spørg, om donor ønsker hjælp eller ændringer i aftalen.'
         : 'Fortsæt almindelig donorpleje og følg udviklingen ved næste analyse.';
-    $('donorDetail').innerHTML=`<div class="profile-head"><div><div class="profile-name">${escapeHtml(d.full_name)}</div><div class="profile-meta">${escapeHtml(d.email||'Ingen e-mail')} · ${escapeHtml(d.phone||'Intet telefonnummer')}</div><span class="risk-tag risk-${p?.risk_level||'low'}">${riskName(p?.risk_level)}</span></div><div class="profile-score">${s==null?'—':Math.round(s)}<small>SCORE / 100</small></div></div><div class="profile-stats"><div><span>Fast bidrag</span><strong>${money(d.regular_amount)}</strong></div><div><span>Betalingsfrekvens</span><strong>${escapeHtml(d.payment_frequency||'—')}</strong></div><div><span>Status</span><strong>${escapeHtml(d.status)}</strong></div></div><p class="profile-meta">Donor siden: ${dateText(d.donor_since)} · Donor-ID: ${d.id}</p><div class="factor"><span><b>Anbefalet handling</b><br>${escapeHtml(actionText)}</span></div>${String(d.status).toLowerCase()==='active'?'<button class="btn btn-primary" id="createCaseBtn">Opret opfølgningssag</button>':''}`;
+    const caseStatus = activeCase ? (activeCase.status==='open'?'Åben':'Under behandling') : '';
+    $('selectedDonorLabel').textContent=d.full_name;
+    $('donorDetail').innerHTML=`
+      <div class="profile-head">
+        <div><div class="profile-name">${escapeHtml(d.full_name)}</div>
+          <div class="profile-meta">${escapeHtml(d.email||'Ingen e-mail registreret')}<br>${escapeHtml(d.phone||'Intet telefonnummer registreret')}</div>
+          <span class="risk-tag risk-${p?.risk_level||'low'}">${riskName(p?.risk_level)}</span>
+        </div>
+        <div class="profile-score ${p?.risk_level==='high'?'score-high':p?.risk_level==='medium'?'score-medium':'score-low'}">${s==null?'—':Math.round(s)}<small>CHURN / 100</small></div>
+      </div>
+      <div class="profile-section-title">Donoroplysninger</div>
+      <div class="profile-info-grid">
+        <div><span>Fast bidrag</span><strong>${money(d.regular_amount)}</strong></div>
+        <div><span>Betalingsfrekvens</span><strong>${escapeHtml(d.payment_frequency||'—')}</strong></div>
+        <div><span>Donor siden</span><strong>${dateText(d.donor_since)}</strong></div>
+        <div><span>Donorstatus</span><strong>${escapeHtml(d.status)}</strong></div>
+        <div><span>Donor-ID</span><strong>#${d.id}</strong></div>
+        <div><span>Churn-vurdering</span><strong>${s==null?'Ikke beregnet':`${Math.round(s)} / 100`}</strong></div>
+      </div>
+      <div class="recommendation-card"><div class="recommendation-label">ANBEFALET NÆSTE SKRIDT</div><p>${escapeHtml(actionText)}</p></div>
+      ${activeCase?`<div class="existing-case"><b>Der findes allerede en opfølgningssag</b><span>Status: ${caseStatus}</span></div>`:''}
+      <button class="btn btn-primary create-case-cta" id="createCaseBtn" ${!isActive||activeCase?'disabled':''}>
+        ${activeCase?'Opfølgningssag allerede oprettet':isActive?'＋ Opret opfølgningssag':'Inaktiv donor – sag kan ikke oprettes'}
+      </button>
+      ${activeCase?'<p class="cta-hint">Du kan følge sagen under fanen “Donoropfølgning”.</p>':isActive?'<p class="cta-hint">Opret en sag for at registrere og følge medarbejderens indsats.</p>':''}`;
     const createCaseButton=$('createCaseBtn');
-    if(createCaseButton) createCaseButton.addEventListener('click',()=>createWorkflowCase(d.id));
-    const factors=p?.positive_factors||[];
-    $('explanationDetail').innerHTML=p?(factors.length?`<p class="muted">Forhold modellen forbinder med øget churn-risiko:</p>${factors.slice(0,5).map(f=>`<div class="factor"><span>${escapeHtml(f.label||'Modelvariabel')}</span><b>${Number(f.shap_value||0)>=0?'+':''}${Number(f.shap_value||0).toFixed(3)}</b></div>`).join('')}`:'<p class="muted">Der er ikke gemt strukturerede SHAP-forklaringer for denne beregning. Kør en ny churn-analyse for at opdatere dem.</p>'):'<p class="muted">Der findes endnu ingen churn-score for denne donor.</p>';
+    if(createCaseButton && !createCaseButton.disabled) createCaseButton.addEventListener('click',()=>createWorkflowCase(d.id));
+
     renderDonors();
   }
   function renderWorkflowCases() {
@@ -116,6 +152,7 @@
       await request('/api/workflow/cases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({donor_id:donorId})});
       workflowCases=await request('/api/workflow/cases');
       renderWorkflowCases();
+      if (Number(selectedDonorId) === Number(donorId)) selectDonor(Number(donorId));
       $('workflowResult').textContent='Opfølgningssagen er oprettet.';
       toast('Opfølgningssag oprettet');
     } catch(error) { $('workflowResult').textContent=error.message; }
