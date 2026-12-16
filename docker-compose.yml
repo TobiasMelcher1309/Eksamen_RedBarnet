@@ -52,6 +52,9 @@ services:
       dockerfile: Dashboard/Dockerfile
     container_name: red-barnet-dashboard
     restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://api:8000
+      NGINX_RESOLVER: 127.0.0.11
     ports:
       - "8501:80"
     depends_on:
