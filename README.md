@@ -284,3 +284,10 @@ Sessioner udløber efter 8 timer. I et miljø med HTTPS skal `SESSION_COOKIE_SEC
 GitHub Actions kører ved push og pull requests. Workflowen kontrollerer formatering og lint med Ruff, kører Pytest, kontrollerer afhængigheder med pip-audit og bygger både API- og dashboardets Docker-image uden at publicere dem.
 
 Testene dækker blandt andet modeltræning, churn-risikogrænser, donor- og workflow-API, login/session, adgangskontrol, databasemodeller og de syntetiske datasæt. API- og workflowtests bruger en isoleret SQLite-testdatabase, så de ikke ændrer projektets MySQL-data.
+
+
+### Integrationstest af donoropfølgning
+
+`tests/test_donor_workflow_integration.py` afprøver den samlede medarbejderarbejdsgang med en isoleret SQLite-testdatabase: login, hentning af donoroversigten, oprettelse af en opfølgningssag, visning af sagen, start og afslutning samt kontrol af, at sagen fortsat er gemt i databasen. Testen kontrollerer også, at medarbejderen mister adgang til de beskyttede endpoints efter logout.
+
+Testen anvender syntetiske testoplysninger og ændrer ikke projektets almindelige MySQL-database.
