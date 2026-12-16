@@ -49,8 +49,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # On pull requests, build both images to verify their Dockerfiles.
-      # Only pushes to main publish images or deploy to Azure.
+      # Pull requests validate both images but never publish or deploy them.
       - name: Build API image (PR validation)
         if: github.event_name == 'pull_request'
         uses: docker/build-push-action@v6
@@ -69,6 +68,7 @@ jobs:
           push: false
           tags: red-barnet-dashboard:ci
 
+      # Publish and deploy only after a push/merge to main.
       - name: Login to Azure (OIDC)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: azure/login@v2
@@ -76,6 +76,19 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Select Azure subscription and verify resources
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          az account set --subscription "${{ vars.AZURE_SUBSCRIPTION_ID }}"
+          echo "Azure account:" 
+          az account show --query '{name:name,id:id,tenantId:tenantId}' --output table
+          echo "Checking API Container App..."
+          az containerapp show --name redbarnet-api --resource-group rg-redbarnet --query '{name:name,resourceGroup:resourceGroup}' --output table
+          echo "Checking dashboard Container App..."
+          az containerapp show --name redbarnet-dashboard --resource-group rg-redbarnet --query '{name:name,resourceGroup:resourceGroup}' --output table
 
       - name: Login to Azure Container Registry
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -103,44 +116,24 @@ jobs:
             redbarnetregistry.azurecr.io/red-barnet-dashboard:${{ github.sha }}
             redbarnetregistry.azurecr.io/red-barnet-dashboard:latest
 
-      - name: Find Azure Container Apps resource group
+      - name: Deploy API to Azure Container Apps
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        id: apps
         shell: bash
         run: |
           set -euo pipefail
-          API_RG="$(az containerapp list --query "[?name=='redbarnet-api'].resourceGroup | [0]" --output tsv)"
-          DASHBOARD_RG="$(az containerapp list --query "[?name=='redbarnet-dashboard'].resourceGroup | [0]" --output tsv)"
-
-          if [[ -z "$API_RG" || "$API_RG" == "None" ]]; then
-            echo "Could not find Azure Container App: redbarnet-api" >&2
-            exit 1
-          fi
-          if [[ -z "$DASHBOARD_RG" || "$DASHBOARD_RG" == "None" ]]; then
-            echo "Could not find Azure Container App: redbarnet-dashboard" >&2
-            exit 1
-          fi
-          if [[ "$API_RG" != "$DASHBOARD_RG" ]]; then
-            echo "API and dashboard are in different resource groups; refusing to guess." >&2
-            exit 1
-          fi
-
-          echo "resource_group=$API_RG" >> "$GITHUB_OUTPUT"
-
-      - name: Deploy API to Azure Container Apps
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
           az containerapp update \
             --name redbarnet-api \
-            --resource-group "${{ steps.apps.outputs.resource_group }}" \
-            --image "redbarnetregistry.azurecr.io/red-barnet-api:${{ github.sha }}" \
-            --revision-suffix "sha-${GITHUB_SHA::7}"
+            --resource-group rg-redbarnet \
+            --image "redbarnetregistry.azurecr.io/red-barnet-api:${GITHUB_SHA}" \
+            --revision-suffix "sha-${GITHUB_SHA:0:7}"
 
       - name: Deploy dashboard to Azure Container Apps
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
         run: |
+          set -euo pipefail
           az containerapp update \
             --name redbarnet-dashboard \
-            --resource-group "${{ steps.apps.outputs.resource_group }}" \
-            --image "redbarnetregistry.azurecr.io/red-barnet-dashboard:${{ github.sha }}" \
-            --revision-suffix "sha-${GITHUB_SHA::7}"
+            --resource-group rg-redbarnet \
+            --image "redbarnetregistry.azurecr.io/red-barnet-dashboard:${GITHUB_SHA}" \
+            --revision-suffix "sha-${GITHUB_SHA:0:7}"
