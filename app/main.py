@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from sqlalchemy import select
 
+from app import models  # noqa: F401
 from app.api.auth import router as auth_router
 from app.api.churn import router as churn_router
 from app.api.donors import router as donors_router
@@ -10,7 +11,6 @@ from app.core.config import settings
 from app.core.security import hash_password
 from app.database.base import Base
 from app.database.connection import SessionLocal, engine
-from app import models  # noqa: F401
 from app.models.user import User
 
 app = FastAPI(title=settings.app_name, version=settings.app_version)
@@ -25,12 +25,14 @@ def initialize_authentication() -> None:
     with SessionLocal() as db:
         existing = db.scalar(select(User).where(User.email == settings.admin_email))
         if existing is None:
-            db.add(User(
-                email=settings.admin_email,
-                full_name=settings.admin_name,
-                password_hash=hash_password(settings.admin_password),
-                role="admin",
-            ))
+            db.add(
+                User(
+                    email=settings.admin_email,
+                    full_name=settings.admin_name,
+                    password_hash=hash_password(settings.admin_password),
+                    role="admin",
+                )
+            )
             db.commit()
 
 

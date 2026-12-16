@@ -18,7 +18,9 @@ class Settings:
     admin_email: str = os.getenv("ADMIN_EMAIL", "").strip().lower()
     admin_password: str = os.getenv("ADMIN_PASSWORD", "")
     admin_name: str = os.getenv("ADMIN_NAME", "Systemadministrator")
-    session_cookie_secure: bool = os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true"
+    session_cookie_secure: bool = (
+        os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true"
+    )
 
     @property
     def database_url(self) -> URL:

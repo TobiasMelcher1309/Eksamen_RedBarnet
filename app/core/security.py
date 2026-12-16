@@ -1,4 +1,5 @@
 """Authentication helpers: signed browser sessions and legacy API-key access."""
+
 import base64
 import hashlib
 import hmac
@@ -19,7 +20,12 @@ SESSION_SECONDS = 8 * 60 * 60
 def hash_password(password: str) -> str:
     salt = secrets.token_bytes(16)
     digest = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
-    return "scrypt$" + base64.urlsafe_b64encode(salt).decode() + "$" + base64.urlsafe_b64encode(digest).decode()
+    return (
+        "scrypt$"
+        + base64.urlsafe_b64encode(salt).decode()
+        + "$"
+        + base64.urlsafe_b64encode(digest).decode()
+    )
 
 
 def verify_password(password: str, stored: str) -> bool:
@@ -38,13 +44,25 @@ def verify_password(password: str, stored: str) -> bool:
 def _signing_key() -> bytes:
     key = settings.api_key
     if not key or len(key) < 32:
-        raise HTTPException(status_code=503, detail="Session-signering er ikke konfigureret. Kontrollér API_KEY.")
+        raise HTTPException(
+            status_code=503,
+            detail="Session-signering er ikke konfigureret. Kontrollér API_KEY.",
+        )
     return key.encode()
 
 
 def create_session_token(user_id: int, email: str, role: str) -> str:
-    payload = {"sub": user_id, "email": email, "role": role, "exp": int(time.time()) + SESSION_SECONDS}
-    encoded = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).decode().rstrip("=")
+    payload = {
+        "sub": user_id,
+        "email": email,
+        "role": role,
+        "exp": int(time.time()) + SESSION_SECONDS,
+    }
+    encoded = (
+        base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode())
+        .decode()
+        .rstrip("=")
+    )
     signature = hmac.new(_signing_key(), encoded.encode(), hashlib.sha256).hexdigest()
     return encoded + "." + signature
 
@@ -54,10 +72,14 @@ def read_session_token(token: str | None) -> dict | None:
         return None
     try:
         encoded, signature = token.rsplit(".", 1)
-        expected = hmac.new(_signing_key(), encoded.encode(), hashlib.sha256).hexdigest()
+        expected = hmac.new(
+            _signing_key(), encoded.encode(), hashlib.sha256
+        ).hexdigest()
         if not hmac.compare_digest(signature, expected):
             return None
-        payload = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
+        payload = json.loads(
+            base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4))
+        )
         if int(payload.get("exp", 0)) <= int(time.time()):
             return None
         return payload
@@ -75,8 +97,20 @@ def require_api_key(
         if user:
             return user
     expected_key = settings.api_key
-    if expected_key and len(expected_key) >= 32 and api_key and hmac.compare_digest(api_key, expected_key):
+    if (
+        expected_key
+        and len(expected_key) >= 32
+        and api_key
+        and hmac.compare_digest(api_key, expected_key)
+    ):
         return None
     if not expected_key or len(expected_key) < 32:
-        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="API-adgangskontrol er ikke konfigureret korrekt.")
-    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Log ind for at få adgang.", headers={"WWW-Authenticate": "Bearer"})
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="API-adgangskontrol er ikke konfigureret korrekt.",
+        )
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Log ind for at få adgang.",
+        headers={"WWW-Authenticate": "Bearer"},
+    )

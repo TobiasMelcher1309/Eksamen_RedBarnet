@@ -96,9 +96,7 @@ def donor_features(donor: Donor, today: date | None = None) -> dict[str, float]:
         )
     )
     recent_trend = (
-        (recent_mean - previous_mean) / previous_mean
-        if previous_mean > 0
-        else 0.0
+        (recent_mean - previous_mean) / previous_mean if previous_mean > 0 else 0.0
     )
     interaction_types = [item.interaction_type.lower() for item in interactions]
     agreements = sorted(
@@ -107,11 +105,10 @@ def donor_features(donor: Donor, today: date | None = None) -> dict[str, float]:
     )
     agreement_history_changes = sum(
         1
-        for previous, current in zip(agreements, agreements[1:])
+        for previous, current in zip(agreements, agreements[1:], strict=False)
         if (
             previous.amount != current.amount
-            or (previous.frequency or "").lower()
-            != (current.frequency or "").lower()
+            or (previous.frequency or "").lower() != (current.frequency or "").lower()
         )
     )
     agreement_change_interactions = sum(
