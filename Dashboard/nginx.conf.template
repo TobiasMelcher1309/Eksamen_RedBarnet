@@ -1,0 +1,47 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    resolver ${NGINX_RESOLVER} valid=30s ipv6=off;
+
+    # API_UPSTREAM is set at container startup. Locally it is http://api:8000;
+    # in Azure it is the public HTTPS URL of the API Container App.
+    location /api/ {
+        proxy_pass ${API_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+        proxy_ssl_server_name on;
+    }
+
+    location = /health {
+        proxy_pass ${API_UPSTREAM}/health;
+        proxy_set_header Host $proxy_host;
+        proxy_ssl_server_name on;
+    }
+
+    location = /health/database {
+        proxy_pass ${API_UPSTREAM}/health/database;
+        proxy_set_header Host $proxy_host;
+        proxy_ssl_server_name on;
+    }
+
+    location = /docs {
+        proxy_pass ${API_UPSTREAM}/docs;
+        proxy_set_header Host $proxy_host;
+        proxy_ssl_server_name on;
+    }
+
+    location = /openapi.json {
+        proxy_pass ${API_UPSTREAM}/openapi.json;
+        proxy_set_header Host $proxy_host;
+        proxy_ssl_server_name on;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

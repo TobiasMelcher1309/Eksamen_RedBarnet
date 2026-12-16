@@ -44,20 +44,14 @@ EksamenKode/
 
 ## Medarbejder-dashboard
 
-Projektet indeholder et separat HTML/CSS/JavaScript-dashboard i `Dashboard/`. Dashboardet
-henter donor- og churn-data gennem FastAPI, som igen læser fra MySQL. API-nøglen
-bruges kun på dashboardets serverside og sendes ikke til browseren.
+Dashboardet er en statisk HTML/CSS/JavaScript-frontend, som serveres af Nginx. Alle
+browserkald til `/api/` sendes gennem Nginx til FastAPI. Medarbejderlogin bruger en
+HttpOnly sessionscookie; API-nøglen ligger kun i backendens miljøvariabler og sendes
+ikke til browseren.
 
-Start alle services med:
-
-```powershell
-docker compose up -d --build
-```
-
-Åbn dashboardet på http://localhost:8501. Indtast API_KEY fra `.env` i dashboardets forbindelsesfelt. Dashboardet viser donoroversigt,
-risikofordeling, søgning/filtrering, donorprofil og en fane til at starte ny
-churn-beregning eller modeltræning. Første gang skal der køres en churn-analyse,
-for at risikofordelingen kan vises.
+Lokalt bruger dashboard-containeren `API_UPSTREAM=http://api:8000`, så Docker Compose
+fortsat fungerer som før. I Azure sættes samme variabel til API-containerappens HTTPS-URL.
+Se afsnittet **Azure-deployment** nedenfor.
 
 ## 1. Første opsætning
 
@@ -291,3 +285,80 @@ Testene dækker blandt andet modeltræning, churn-risikogrænser, donor- og work
 `tests/test_donor_workflow_integration.py` afprøver den samlede medarbejderarbejdsgang med en isoleret SQLite-testdatabase: login, hentning af donoroversigten, oprettelse af en opfølgningssag, visning af sagen, start og afslutning samt kontrol af, at sagen fortsat er gemt i databasen. Testen kontrollerer også, at medarbejderen mister adgang til de beskyttede endpoints efter logout.
 
 Testen anvender syntetiske testoplysninger og ændrer ikke projektets almindelige MySQL-database.
+
+
+## Azure-deployment (Container Apps)
+
+Projektet deployes som to separate Container Apps: `redbarnet-api` og
+`redbarnet-dashboard`. Dashboardet fungerer som en reverse proxy for API-kald, så
+browseren bruger samme origin til login, sessionscookie og API.
+
+### 1. Kontrollér API-containeren først
+
+API-containeren skal have disse miljøvariabler konfigureret i Azure (værdierne skal
+komme fra jeres egen Azure-database og hemmeligheder):
+
+- `DB_HOST`: Azure MySQL-serverens hostname – **ikke** `db`.
+- `DB_PORT`: normalt `3306`.
+- `DB_NAME`, `DB_USER`, `DB_PASSWORD`: database og bruger fra jeres MySQL-server.
+- `API_KEY`: en tilfældig hemmelig værdi på mindst 32 tegn. Brug samme værdi ved
+  genoprettelse af API-containeren, da den også signerer login-sessioner.
+- `ADMIN_EMAIL` og `ADMIN_PASSWORD`: første administrator. Adgangskoden skal være
+  mindst 12 tegn.
+- `SESSION_COOKIE_SECURE`: `true` i Azure, fordi appen tilgås via HTTPS.
+
+API-containerens ingress skal være slået til, acceptere trafik fra internettet, bruge
+HTTP og have target port `8000`. Kontrollér derefter disse adresser i browseren:
+
+- `https://<api-app-url>/health` skal returnere `{"status":"ok"}`.
+- `https://<api-app-url>/health/database` skal returnere
+  `{"status":"ok","database":"connected"}`.
+- `https://<api-app-url>/docs` skal vise FastAPI-dokumentationen.
+
+Hvis databasekontrollen fejler, skal databaseforbindelsen rettes, før dashboardet
+deployes. At `/docs` virker, beviser ikke i sig selv, at databasen virker.
+
+### 2. Byg og publicér de opdaterede images
+
+GitHub Actions-workflowet bygger og publicerer både API- og dashboard-images til
+`redbarnetregistry.azurecr.io` ved push til `main`. Vent på, at workflowet er grønt,
+inden Azure opdateres. Workflowet publicerer `latest` og et commit-tag.
+
+### 3. Opret eller opdatér dashboard-containeren
+
+Brug følgende indstillinger i Azure Container App:
+
+- **Name:** `redbarnet-dashboard`
+- **Image:** `redbarnetregistry.azurecr.io/red-barnet-dashboard:latest`
+- **Registry:** `redbarnetregistry.azurecr.io`
+- **Authentication:** ACR Secrets, når admin user er aktiveret, eller en korrekt
+  konfigureret managed identity med `AcrPull`.
+- **Workload profile:** Consumption.
+- **CPU/memory:** `0.5 CPU cores, 1 Gi memory` er tilstrækkeligt til Nginx-dashboardet.
+- **Ingress:** Enabled; Accepting traffic from anywhere; HTTP; target port `80`;
+  transport Auto; session affinity disabled.
+- **Environment variables:** `API_UPSTREAM` = den fulde HTTPS-URL til API-containerappen,
+  sæt den til `https://redbarnet-api.delightfulbay-43555a84.norwayeast.azurecontainerapps.io` (uden afsluttende `/`);
+  `NGINX_RESOLVER` = `168.63.129.16` (Azure DNS).
+
+Dashboardet skal ikke have databaseoplysninger eller `API_KEY`. Nginx sender kun
+API-trafikken videre til API-containeren.
+
+Når dashboard-containeren er oprettet, skal du åbne dens **Application URL**. Du skal
+se login-siden. Log ind med `ADMIN_EMAIL` og `ADMIN_PASSWORD` fra API-containerens
+miljøvariabler.
+
+### 4. Opdatering efter kodeændringer
+
+Efter et push til `main` bygger GitHub Actions et nyt image. Azure Container Apps
+henter ikke nødvendigvis automatisk et nyt image, blot fordi tagget `latest` er ændret.
+Opret derfor en ny revision af den relevante Container App, og vælg det opdaterede
+image. For dashboardet skal `API_UPSTREAM` bevares. For API'et skal alle database- og
+sikkerhedsmiljøvariabler bevares.
+
+### 5. Vigtigt om Express environments
+
+Hvis Container Apps Environment er af typen **Express**, må den ikke bruge
+environment-level managed identities eller Azure Monitor-logdestination. Brug den
+understøttede logdestination/identitetsopsætning for Express, eller opret et almindeligt
+Container Apps Environment, hvis I har brug for de funktioner.
