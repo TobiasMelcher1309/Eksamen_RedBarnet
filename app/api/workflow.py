@@ -52,7 +52,9 @@ def _serialize(case: WorkflowCase) -> dict:
         "status": case.status,
         "reason": case.reason,
         "recommendation": (
-            latest_recommendation.recommendation_text if latest_recommendation else None
+            latest_recommendation.recommendation_text
+            if latest_recommendation
+            else None
         ),
         "opened_at": case.opened_at,
         "closed_at": case.closed_at,

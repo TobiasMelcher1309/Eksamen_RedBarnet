@@ -261,3 +261,26 @@ API:
 
 Alle workflow-endpoints kræver `X-API-Key`. Anbefalingerne er beslutningsstøtte
 og skal vurderes af en medarbejder; de er ikke automatiske beslutninger.
+
+
+## Login og medarbejderkonti
+
+Dashboardet bruger individuelle medarbejderkonti. Ved første opstart oprettes en administrator automatisk, hvis `ADMIN_EMAIL` og `ADMIN_PASSWORD` er sat i `.env` (se `.env.example`). Vælg en unik adgangskode på mindst 12 tegn, og del den ikke i kode eller Git.
+
+- Login: `POST /api/auth/login` opretter en signeret, HttpOnly session-cookie.
+- Aktuel bruger: `GET /api/auth/me`.
+- Logout: `POST /api/auth/logout`.
+- Administrator kan oprette konti via dashboardets administrationsfelt eller `POST /api/auth/users`.
+- Roller: `admin` og `employee`. Kun administratorer kan oprette og liste brugere.
+- Adgangskoder gemmes som scrypt-hashes; de gemmes aldrig i klartekst.
+- Browseren sender session-cookien automatisk til API'et, så medarbejderen skal ikke indtaste `API_KEY`.
+- Den eksisterende `API_KEY` bevares til service-/direkte API-adgang og bruges til at signere sessioner.
+
+Sessioner udløber efter 8 timer. I et miljø med HTTPS skal `SESSION_COOKIE_SECURE=true` sættes. Dette er en prototypeimplementering; brug HTTPS, stærke hemmeligheder og passende driftskontroller før reel produktion.
+
+
+## Automatisk test og Docker-build
+
+GitHub Actions kører ved push og pull requests. Workflowen kontrollerer formatering og lint med Ruff, kører Pytest, kontrollerer afhængigheder med pip-audit og bygger både API- og dashboardets Docker-image uden at publicere dem.
+
+Testene dækker blandt andet modeltræning, churn-risikogrænser, donor- og workflow-API, login/session, adgangskontrol, databasemodeller og de syntetiske datasæt. API- og workflowtests bruger en isoleret SQLite-testdatabase, så de ikke ændrer projektets MySQL-data.

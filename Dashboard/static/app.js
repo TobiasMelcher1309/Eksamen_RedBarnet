@@ -15,8 +15,8 @@
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   async function request(path, options = {}) {
-    const response = await fetch(path, { ...options, headers: { 'X-API-Key': apiKey, ...(options.headers || {}) } });
-    if (response.status === 401) throw new Error('API-nøglen blev afvist. Kontrollér, at den er identisk med API_KEY i .env.');
+    const response = await fetch(path, { credentials: 'same-origin', ...options, headers: { ...(options.headers || {}) } });
+    if (response.status === 401) throw new Error('Din session er udløbet. Log ind igen.');
     if (response.status === 503) throw new Error('API-adgangskontrol er ikke konfigureret korrekt i backend.');
     if (!response.ok) {
       let detail = `HTTP ${response.status}`;
@@ -42,7 +42,7 @@
     renderAll(predictionData.note || '');
     setConnection(true, 'Forbundet');
     $('lastUpdated').textContent = `Opdateret ${new Date().toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}`;
-    $('authPanel').classList.add('connected');
+
   }
   function renderAll(note) {
     renderKpis(); renderChart(); renderInactive(); renderWorkflowCases();
@@ -170,17 +170,80 @@
     $('inactiveCount').textContent=`${inactive.length} registreret`;
     $('inactiveRows').innerHTML=inactive.length?inactive.map(d=>`<tr><td class="donor-cell">${escapeHtml(d.full_name)}</td><td>${escapeHtml(d.status)}</td><td>${dateText(d.donor_since)}</td><td>${money(d.regular_amount)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Ingen inaktive donorer er registreret.</td></tr>';
   }
-  async function connect(key) {
-    apiKey=key.trim();
-    try { await loadData(); $('authError').textContent=''; $('authPanel').querySelector('p').textContent='Forbindelsen er aktiv. API-nøglen opbevares kun i denne browsersession.'; toast('Forbundet til donor-API’et'); }
-    catch(err){apiKey='';setConnection(false,'Ikke forbundet');$('authError').textContent=err.message;}
+  function showApplication(user) {
+    $('loginScreen').classList.add('hidden');
+    $('appContent').classList.remove('hidden');
+    $('signedInUser').textContent = `${user.full_name} · ${user.email}`;
+    $('userRole').textContent = user.role === 'admin' ? 'Administrator' : 'Medarbejder';
+    $('adminPanel').classList.toggle('hidden', user.role !== 'admin');
+    setConnection(true, 'Logget ind');
+    loadData().catch(error => {
+      setConnection(false, 'Forbindelsesfejl');
+      toast(error.message);
+    });
   }
-  $('authForm').addEventListener('submit',e=>{e.preventDefault();connect($('apiKeyInput').value);});
+  async function checkSession() {
+    try {
+      const user = await request('/api/auth/me');
+      showApplication(user);
+    } catch (_) {
+      $('loginScreen').classList.remove('hidden');
+      $('appContent').classList.add('hidden');
+      setConnection(false, 'Ikke logget ind');
+    }
+  }
+  $('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = $('loginButton');
+    setBusy(button, true, 'Logger ind …');
+    $('authError').textContent = '';
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST', credentials: 'same-origin',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({email:$('loginEmail').value.trim(), password:$('loginPassword').value})
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.detail || 'Login mislykkedes.');
+      $('loginPassword').value = '';
+      showApplication(result);
+      toast('Du er logget ind');
+    } catch (error) {
+      $('authError').textContent = error.message;
+    } finally { setBusy(button, false); }
+  });
+  $('logoutBtn').addEventListener('click', async () => {
+    try { await fetch('/api/auth/logout', {method:'POST', credentials:'same-origin'}); }
+    finally {
+      $('appContent').classList.add('hidden');
+      $('loginScreen').classList.remove('hidden');
+      $('loginPassword').value = '';
+      setConnection(false, 'Ikke logget ind');
+      toast('Du er logget ud');
+    }
+  });
+  $('createUserForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    $('userResult').textContent = 'Opretter konto …';
+    try {
+      const result = await request('/api/auth/users', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          full_name:$('newUserName').value.trim(),
+          email:$('newUserEmail').value.trim(),
+          password:$('newUserPassword').value,
+          role:$('newUserRole').value
+        })
+      });
+      $('userResult').textContent = `Konto oprettet til ${result.full_name} (${result.email}).`;
+      $('createUserForm').reset();
+    } catch(error) { $('userResult').textContent = error.message; }
+  });
   $('refreshCasesBtn').addEventListener('click',async()=>{try{workflowCases=await request('/api/workflow/cases');renderWorkflowCases();$('workflowResult').textContent='Sager opdateret.';}catch(e){$('workflowResult').textContent=e.message;}});
-  $('refreshBtn').addEventListener('click',async()=>{if(!apiKey){toast('Indtast API-nøglen først');return;}try{await loadData();toast('Dashboard opdateret');}catch(e){toast(e.message);}});
+  $('refreshBtn').addEventListener('click',async()=>{try{await loadData();toast('Dashboard opdateret');}catch(e){toast(e.message);}});
   $('searchInput').addEventListener('input',renderDonors);$('riskFilter').addEventListener('change',renderDonors);$('sortSelect').addEventListener('change',renderDonors);
   document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==`panel-${button.dataset.tab}`));}));
   $('predictBtn').addEventListener('click',async()=>{const btn=$('predictBtn');setBusy(btn,true,'Beregner …');$('predictResult').textContent='';try{const result=await request('/api/churn/predictions',{method:'POST'});await loadData();$('predictResult').textContent=`Beregningen er gemt for ${(result.predictions||[]).length} donorer.`;}catch(e){$('predictResult').textContent=e.message;}finally{setBusy(btn,false);}});
   $('trainBtn').addEventListener('click',async()=>{const btn=$('trainBtn');setBusy(btn,true,'Træner …');$('trainResult').textContent='';try{const result=await request('/api/churn/train',{method:'POST'});$('trainResult').innerHTML=`<div class="factor"><span>Træningsdata</span><b>${result.training_records}</b></div><div class="factor"><span>Accuracy / balanced accuracy</span><b>${(result.accuracy*100).toFixed(1)}% / ${(result.balanced_accuracy*100).toFixed(1)}%</b></div><div class="factor"><span>Precision / Recall / Specificity / F1</span><b>${(result.precision*100).toFixed(1)}% / ${(result.recall*100).toFixed(1)}% / ${(result.specificity*100).toFixed(1)}% / ${(result.f1_score*100).toFixed(1)}%</b></div><div class="factor"><span>Forvekslingsmatrix (TN / FP / FN / TP)</span><b>${result.true_negatives} / ${result.false_positives} / ${result.false_negatives} / ${result.true_positives}</b></div><p class="muted"><b>Vigtigste modelvariable</b></p>${(result.feature_importance||[]).slice(0,5).map(f=>`<div class="factor"><span>${escapeHtml(f.feature)}</span><b>${(Number(f.importance)*100).toFixed(1)}%</b></div>`).join('')}<p class="muted">${escapeHtml(result.note||'')}</p>`;}catch(e){$('trainResult').textContent=e.message;}finally{setBusy(btn,false);}});
-  // Session-only: no API key is persisted to localStorage, cookies or source files.
+  // The browser uses the HttpOnly session cookie; no API key is entered or stored in JavaScript.\n  checkSession();
 })();

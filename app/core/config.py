@@ -15,6 +15,10 @@ class Settings:
     db_user: str = os.getenv("DB_USER", "red_barnet_api")
     db_password: str = os.getenv("DB_PASSWORD", "")
     api_key: str = os.getenv("API_KEY", "")
+    admin_email: str = os.getenv("ADMIN_EMAIL", "").strip().lower()
+    admin_password: str = os.getenv("ADMIN_PASSWORD", "")
+    admin_name: str = os.getenv("ADMIN_NAME", "Systemadministrator")
+    session_cookie_secure: bool = os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true"
 
     @property
     def database_url(self) -> URL:
