@@ -9,9 +9,16 @@ class ChurnTrainingRead(BaseModel):
     cancelled_records: int
     active_records: int
     accuracy: float
+    balanced_accuracy: float
     precision: float
     recall: float
+    specificity: float
     f1_score: float
+    true_negatives: int
+    false_positives: int
+    false_negatives: int
+    true_positives: int
+    feature_importance: list[dict]
     note: str
 
 

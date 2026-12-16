@@ -72,6 +72,16 @@ def test_model_trains_and_returns_expected_label_counts() -> None:
         assert metrics["training_records"] == 500
         assert metrics["cancelled_records"] + metrics["active_records"] == 500
         assert 0 <= metrics["accuracy"] <= 1
+        assert 0 <= metrics["balanced_accuracy"] <= 1
+        assert 0 <= metrics["specificity"] <= 1
+        assert len(metrics["feature_importance"]) == 15
+        assert (
+            metrics["true_negatives"]
+            + metrics["false_positives"]
+            + metrics["false_negatives"]
+            + metrics["true_positives"]
+            > 0
+        )
     finally:
         db.close()
         engine.dispose()

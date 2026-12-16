@@ -4,6 +4,7 @@
   let apiKey = '';
   let donors = [];
   let predictions = [];
+  let workflowCases = [];
   let selectedDonorId = null;
   let chart = null;
   const money = (value) => value == null || value === '' ? '—' : `${Number(value).toLocaleString('da-DK',{maximumFractionDigits:0})} kr./md.`;
@@ -30,18 +31,28 @@
 
   async function loadData() {
     setConnection(false, 'Henter data …');
-    const [donorData, predictionData] = await Promise.all([
+    const [donorData, predictionData, caseData] = await Promise.all([
       request('/api/donors?limit=200&offset=0'),
-      request('/api/churn/predictions')
+      request('/api/churn/predictions'),
+      request('/api/workflow/cases')
     ]);
     donors = donorData;
     predictions = predictionData.predictions || [];
+    workflowCases = caseData || [];
     renderAll(predictionData.note || '');
     setConnection(true, 'Forbundet');
     $('lastUpdated').textContent = `Opdateret ${new Date().toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}`;
     $('authPanel').classList.add('connected');
   }
-  function renderAll(note) { renderKpis(); renderChart(); renderDonors(); renderInactive(); $('modelNote').textContent=note; }
+  function renderAll(note) {
+    renderKpis(); renderChart(); renderInactive(); renderWorkflowCases();
+    if (!selectedDonorId || !donors.some(d => Number(d.id) === Number(selectedDonorId))) {
+      selectedDonorId = donors.find(d => String(d.status).toLowerCase() === 'active')?.id ?? null;
+    }
+    renderDonors();
+    if (selectedDonorId != null) selectDonor(Number(selectedDonorId));
+    $('modelNote').textContent=note;
+  }
   function renderKpis() {
     const active = donors.filter(d => String(d.status).toLowerCase()==='active');
     const scored = active.map(d=>predictionFor(d.id)).filter(Boolean);
@@ -83,12 +94,76 @@
     $('donorRows').querySelectorAll('tr[data-id]').forEach(row=>row.addEventListener('click',()=>selectDonor(Number(row.dataset.id))));
   }
   function selectDonor(id) {
-    selectedDonorId=id; const d=donors.find(x=>Number(x.id)===id); const p=predictionFor(id); if(!d)return;
+    selectedDonorId=id;
+    const d=donors.find(x=>Number(x.id)===id);
+    const p=predictionFor(id);
+    if(!d)return;
     const s=score(p);
-    $('donorDetail').innerHTML=`<div class="profile-head"><div><div class="profile-name">${escapeHtml(d.full_name)}</div><div class="profile-meta">${escapeHtml(d.email||'Ingen e-mail')} · ${escapeHtml(d.phone||'Intet telefonnummer')}</div><span class="risk-tag risk-${p?.risk_level||'low'}">${riskName(p?.risk_level)}</span></div><div class="profile-score">${s==null?'—':Math.round(s)}<small>SCORE / 100</small></div></div><div class="profile-stats"><div><span>Fast bidrag</span><strong>${money(d.regular_amount)}</strong></div><div><span>Betalingsfrekvens</span><strong>${escapeHtml(d.payment_frequency||'—')}</strong></div><div><span>Status</span><strong>${escapeHtml(d.status)}</strong></div></div><p class="profile-meta">Donor siden: ${dateText(d.donor_since)} · Donor-ID: ${d.id}</p>`;
-    const factors=p?.positive_factors||[];
-    $('explanationDetail').innerHTML=p?(factors.length?`<p class="muted">Forhold modellen forbinder med øget churn-risiko:</p>${factors.slice(0,5).map(f=>`<div class="factor"><span>${escapeHtml(f.label||'Modelvariabel')}</span><b>${Number(f.shap_value||0)>=0?'+':''}${Number(f.shap_value||0).toFixed(3)}</b></div>`).join('')}`:'<p class="muted">Der er ikke gemt strukturerede SHAP-forklaringer for denne beregning. Kør en ny churn-analyse for at opdatere dem.</p>'):'<p class="muted">Der findes endnu ingen churn-score for denne donor.</p>';
+    const isActive=String(d.status).toLowerCase()==='active';
+    const activeCase=workflowCases.find(c=>Number(c.donor_id)===Number(id)&&['open','in_progress'].includes(c.status));
+    const actionText = p?.risk_level === 'high'
+      ? 'Prioritér personlig kontakt. Undersøg betalingsproblemer, ændringer i donationsønsker og om aftalen stadig passer.'
+      : p?.risk_level === 'medium'
+        ? 'Overvej en venlig opfølgning og spørg, om donor ønsker hjælp eller ændringer i aftalen.'
+        : 'Fortsæt almindelig donorpleje og følg udviklingen ved næste analyse.';
+    const caseStatus = activeCase ? (activeCase.status==='open'?'Åben':'Under behandling') : '';
+    $('selectedDonorLabel').textContent=d.full_name;
+    $('donorDetail').innerHTML=`
+      <div class="profile-head">
+        <div><div class="profile-name">${escapeHtml(d.full_name)}</div>
+          <div class="profile-meta">${escapeHtml(d.email||'Ingen e-mail registreret')}<br>${escapeHtml(d.phone||'Intet telefonnummer registreret')}</div>
+          <span class="risk-tag risk-${p?.risk_level||'low'}">${riskName(p?.risk_level)}</span>
+        </div>
+        <div class="profile-score ${p?.risk_level==='high'?'score-high':p?.risk_level==='medium'?'score-medium':'score-low'}">${s==null?'—':Math.round(s)}<small>CHURN / 100</small></div>
+      </div>
+      <div class="profile-section-title">Donoroplysninger</div>
+      <div class="profile-info-grid">
+        <div><span>Fast bidrag</span><strong>${money(d.regular_amount)}</strong></div>
+        <div><span>Betalingsfrekvens</span><strong>${escapeHtml(d.payment_frequency||'—')}</strong></div>
+        <div><span>Donor siden</span><strong>${dateText(d.donor_since)}</strong></div>
+        <div><span>Donorstatus</span><strong>${escapeHtml(d.status)}</strong></div>
+        <div><span>Donor-ID</span><strong>#${d.id}</strong></div>
+        <div><span>Churn-vurdering</span><strong>${s==null?'Ikke beregnet':`${Math.round(s)} / 100`}</strong></div>
+      </div>
+      <div class="recommendation-card"><div class="recommendation-label">ANBEFALET NÆSTE SKRIDT</div><p>${escapeHtml(actionText)}</p></div>
+      ${activeCase?`<div class="existing-case"><b>Der findes allerede en opfølgningssag</b><span>Status: ${caseStatus}</span></div>`:''}
+      <button class="btn btn-primary create-case-cta" id="createCaseBtn" ${!isActive||activeCase?'disabled':''}>
+        ${activeCase?'Opfølgningssag allerede oprettet':isActive?'＋ Opret opfølgningssag':'Inaktiv donor – sag kan ikke oprettes'}
+      </button>
+      ${activeCase?'<p class="cta-hint">Du kan følge sagen under fanen “Donoropfølgning”.</p>':isActive?'<p class="cta-hint">Opret en sag for at registrere og følge medarbejderens indsats.</p>':''}`;
+    const createCaseButton=$('createCaseBtn');
+    if(createCaseButton && !createCaseButton.disabled) createCaseButton.addEventListener('click',()=>createWorkflowCase(d.id));
+
     renderDonors();
+  }
+  function renderWorkflowCases() {
+    $('caseCount').textContent=`${workflowCases.length} sager`;
+    $('workflowRows').innerHTML=workflowCases.length?workflowCases.map(c=>{
+      const statusLabel={open:'Åben',in_progress:'Under behandling',closed:'Afsluttet'}[c.status]||c.status;
+      const nextStatus=c.status==='open'?'in_progress':'closed';
+      const actionLabel=c.status==='open'?'Start behandling':c.status==='in_progress'?'Afslut sag':'Afsluttet';
+      return `<tr><td class="donor-cell">${escapeHtml(c.donor_name)}</td><td>${escapeHtml(c.reason||'—')}</td><td>${escapeHtml(c.recommendation||'—')}</td><td>${escapeHtml(statusLabel)}</td><td>${c.status==='closed'?'—':`<button class="btn btn-quiet case-status-btn" data-id="${c.id}" data-status="${nextStatus}">${actionLabel}</button>`}</td></tr>`;
+    }).join(''):'<tr><td colspan="5" class="empty">Der er endnu ikke oprettet opfølgningssager.</td></tr>';
+    $('workflowRows').querySelectorAll('.case-status-btn').forEach(button=>button.addEventListener('click',()=>updateWorkflowCase(Number(button.dataset.id),button.dataset.status)));
+  }
+  async function createWorkflowCase(donorId) {
+    $('workflowResult').textContent='Opretter opfølgningssag …';
+    try {
+      await request('/api/workflow/cases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({donor_id:donorId})});
+      workflowCases=await request('/api/workflow/cases');
+      renderWorkflowCases();
+      if (Number(selectedDonorId) === Number(donorId)) selectDonor(Number(donorId));
+      $('workflowResult').textContent='Opfølgningssagen er oprettet.';
+      toast('Opfølgningssag oprettet');
+    } catch(error) { $('workflowResult').textContent=error.message; }
+  }
+  async function updateWorkflowCase(caseId,status) {
+    try {
+      await request(`/api/workflow/cases/${caseId}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});
+      workflowCases=await request('/api/workflow/cases');
+      renderWorkflowCases();
+      $('workflowResult').textContent='Sagens status er opdateret.';
+    } catch(error) { $('workflowResult').textContent=error.message; }
   }
   function renderInactive() {
     const inactive=donors.filter(d=>['inactive','cancelled','canceled','terminated'].includes(String(d.status).toLowerCase()));
@@ -101,10 +176,11 @@
     catch(err){apiKey='';setConnection(false,'Ikke forbundet');$('authError').textContent=err.message;}
   }
   $('authForm').addEventListener('submit',e=>{e.preventDefault();connect($('apiKeyInput').value);});
+  $('refreshCasesBtn').addEventListener('click',async()=>{try{workflowCases=await request('/api/workflow/cases');renderWorkflowCases();$('workflowResult').textContent='Sager opdateret.';}catch(e){$('workflowResult').textContent=e.message;}});
   $('refreshBtn').addEventListener('click',async()=>{if(!apiKey){toast('Indtast API-nøglen først');return;}try{await loadData();toast('Dashboard opdateret');}catch(e){toast(e.message);}});
   $('searchInput').addEventListener('input',renderDonors);$('riskFilter').addEventListener('change',renderDonors);$('sortSelect').addEventListener('change',renderDonors);
   document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==`panel-${button.dataset.tab}`));}));
   $('predictBtn').addEventListener('click',async()=>{const btn=$('predictBtn');setBusy(btn,true,'Beregner …');$('predictResult').textContent='';try{const result=await request('/api/churn/predictions',{method:'POST'});await loadData();$('predictResult').textContent=`Beregningen er gemt for ${(result.predictions||[]).length} donorer.`;}catch(e){$('predictResult').textContent=e.message;}finally{setBusy(btn,false);}});
-  $('trainBtn').addEventListener('click',async()=>{const btn=$('trainBtn');setBusy(btn,true,'Træner …');$('trainResult').textContent='';try{const result=await request('/api/churn/train',{method:'POST'});$('trainResult').innerHTML=`<div class="factor"><span>Træningsdata</span><b>${result.training_records}</b></div><div class="factor"><span>Accuracy</span><b>${(result.accuracy*100).toFixed(1)}%</b></div><div class="factor"><span>Precision / Recall / F1</span><b>${(result.precision*100).toFixed(1)}% / ${(result.recall*100).toFixed(1)}% / ${(result.f1_score*100).toFixed(1)}%</b></div><p class="muted">${escapeHtml(result.note||'')}</p>`;}catch(e){$('trainResult').textContent=e.message;}finally{setBusy(btn,false);}});
+  $('trainBtn').addEventListener('click',async()=>{const btn=$('trainBtn');setBusy(btn,true,'Træner …');$('trainResult').textContent='';try{const result=await request('/api/churn/train',{method:'POST'});$('trainResult').innerHTML=`<div class="factor"><span>Træningsdata</span><b>${result.training_records}</b></div><div class="factor"><span>Accuracy / balanced accuracy</span><b>${(result.accuracy*100).toFixed(1)}% / ${(result.balanced_accuracy*100).toFixed(1)}%</b></div><div class="factor"><span>Precision / Recall / Specificity / F1</span><b>${(result.precision*100).toFixed(1)}% / ${(result.recall*100).toFixed(1)}% / ${(result.specificity*100).toFixed(1)}% / ${(result.f1_score*100).toFixed(1)}%</b></div><div class="factor"><span>Forvekslingsmatrix (TN / FP / FN / TP)</span><b>${result.true_negatives} / ${result.false_positives} / ${result.false_negatives} / ${result.true_positives}</b></div><p class="muted"><b>Vigtigste modelvariable</b></p>${(result.feature_importance||[]).slice(0,5).map(f=>`<div class="factor"><span>${escapeHtml(f.feature)}</span><b>${(Number(f.importance)*100).toFixed(1)}%</b></div>`).join('')}<p class="muted">${escapeHtml(result.note||'')}</p>`;}catch(e){$('trainResult').textContent=e.message;}finally{setBusy(btn,false);}});
   // Session-only: no API key is persisted to localStorage, cookies or source files.
 })();

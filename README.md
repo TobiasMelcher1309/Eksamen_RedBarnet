@@ -240,3 +240,24 @@ frontend, Git eller Power BI-rapporter, der deles offentligt.
 Bemærk: API-nøglen er en enkel adgangskontrol til prototypen. En løsning med
 rigtige donoroplysninger bør desuden have brugeridentiteter, rollebaseret adgang,
 TLS, audit-logning, nøgle-rotation og en dokumenteret GDPR-/sikkerhedsmodel.
+
+
+## 9. Donoropfølgning og modelanalyse
+
+Dashboardets **Churn-analyse workflow** viser holdout-målinger, herunder balanced
+accuracy, precision, recall, specificity, F1-score og forvekslingsmatrix samt
+Random Forest-feature importance. Målingerne er beregnet på et separat udsnit af
+de syntetiske træningsdata og er kun demonstrationsmål.
+
+Fra en aktiv donorprofil kan medarbejderen oprette en opfølgningssag. Sagen får en
+anbefalet handling baseret på donorens senest gemte risikoniveau. Under **Live
+workflow** kan medarbejderen se sagerne, starte behandling og afslutte dem.
+
+API:
+- `GET /api/workflow/cases` – hent opfølgningssager.
+- `POST /api/workflow/cases` – opret en sag med `{"donor_id": 1}`.
+- `PATCH /api/workflow/cases/{case_id}` – opdater status til `open`,
+  `in_progress` eller `closed`.
+
+Alle workflow-endpoints kræver `X-API-Key`. Anbefalingerne er beslutningsstøtte
+og skal vurderes af en medarbejder; de er ikke automatiske beslutninger.

@@ -12,3 +12,9 @@ def test_risk_level_thresholds() -> None:
     assert _risk_level(0.20) == "low"
     assert _risk_level(0.50) == "medium"
     assert _risk_level(0.80) == "high"
+
+
+def test_workflow_routes_are_registered() -> None:
+    paths = set(app.openapi()["paths"])
+    assert "/api/workflow/cases" in paths
+    assert "/api/workflow/cases/{case_id}" in paths
