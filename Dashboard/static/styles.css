@@ -35,3 +35,21 @@
 @media(max-width:1100px){.donor-workspace{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr)}}
 @media(max-width:850px){.donor-workspace{grid-template-columns:1fr}.donor-side{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.donor-side{grid-template-columns:1fr}.profile-info-grid{grid-template-columns:1fr 1fr}.donor-workspace{margin-top:12px}}
+
+/* Login and account administration */
+.hidden{display:none!important}
+.login-screen{min-height:62vh;display:grid;place-items:center;padding:32px 16px}
+.login-card{width:min(100%,430px);padding:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 65px #0005}
+.login-mark{width:48px;height:48px;display:grid;place-items:center;margin-bottom:24px}
+.login-card h2{font-size:24px;margin:6px 0 10px}
+.login-card>.muted{line-height:1.6;margin-bottom:22px}
+.login-form{display:grid;gap:10px}
+.login-form label{font-size:12px;font-weight:700;color:#c5cfdb;margin-top:5px}
+.login-form input,.admin-form input,.admin-form select{width:100%;background:#111a25;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:13px;font:inherit;min-width:0}
+.login-form button{margin-top:12px;min-height:46px}
+.account-bar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 0;color:var(--muted);font-size:12px}
+.admin-panel{margin:0 0 18px;padding:18px}
+.admin-form{display:grid;grid-template-columns:1.2fr 1.2fr 1.5fr .8fr auto;gap:9px;align-items:center}
+.admin-form .btn{white-space:nowrap}
+@media(max-width:850px){.admin-form{grid-template-columns:1fr 1fr}.account-bar{flex-wrap:wrap}}
+@media(max-width:560px){.admin-form{grid-template-columns:1fr}.login-card{padding:24px}.account-bar{justify-content:space-between}}

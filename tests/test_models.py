@@ -12,6 +12,7 @@ def test_all_expected_tables_are_registered() -> None:
         "churn_results",
         "workflow_cases",
         "recommendations",
+        "users",
     }
 
     assert expected.issubset(set(Base.metadata.tables))
