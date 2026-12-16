@@ -1,13 +1,17 @@
-﻿
 import subprocess
 from pathlib import Path
 
 command = [
-    "docker", "compose", "exec", "-T", "db",
-    "sh", "-c",
-    'exec mysqldump --no-tablespaces --single-transaction '
-    '--routines --triggers --events '
-    '-u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "db",
+    "sh",
+    "-c",
+    "exec mysqldump --no-tablespaces --single-transaction "
+    "--routines --triggers --events "
+    '-u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"',
 ]
 
 result = subprocess.run(command, capture_output=True)
