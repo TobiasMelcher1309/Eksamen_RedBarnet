@@ -187,7 +187,7 @@ def _load_training_data(db: Session) -> tuple[np.ndarray, np.ndarray]:
         y = np.array([int(row["churn_label"]) for row in rows], dtype=int)
         return x, y
 
-    # Fallback for isolated unit tests without the bundled project data.
+    # Bruges i tests uden projektets træningsdata.
     donors = _load_donors(db)
     labelled = [(donor, _label(donor)) for donor in donors]
     labelled = [(donor, label) for donor, label in labelled if label is not None]

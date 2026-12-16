@@ -49,7 +49,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # Pull requests validate both images but never publish or deploy them.
+      # Pull requests bygger images uden udgivelse eller udrulning.
       - name: Build API image (PR validation)
         if: github.event_name == 'pull_request'
         uses: docker/build-push-action@v6
@@ -68,7 +68,7 @@ jobs:
           push: false
           tags: red-barnet-dashboard:ci
 
-      # Publish and deploy only after a push/merge to main.
+      # Udgivelse og udrulning sker kun ved push til main.
       - name: Login to Azure (OIDC)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: azure/login@v2
