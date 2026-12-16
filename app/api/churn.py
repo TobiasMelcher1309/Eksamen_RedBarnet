@@ -81,7 +81,7 @@ def get_predictions(db: Session = Depends(get_db)) -> dict:  # noqa: B008
             "donor_name": result.donor.full_name,
             "churn_probability": float(result.score),
             "risk_level": result.risk_level,
-            # Older persisted rows contain a readable summary, not structured SHAP data.
+            # Ældre poster gemmer en læsbar opsummering uden strukturerede SHAP-data.
             "positive_factors": [],
             "negative_factors": [],
             "shap_base_value": 0.0,

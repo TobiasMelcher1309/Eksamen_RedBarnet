@@ -57,8 +57,6 @@ def test_employee_can_complete_donor_follow_up_workflow(monkeypatch) -> None:
 
     try:
         client = TestClient(app)
-
-        # 1. Employee logs in and receives the session cookie.
         login = client.post(
             "/api/auth/login",
             json={
@@ -69,13 +67,9 @@ def test_employee_can_complete_donor_follow_up_workflow(monkeypatch) -> None:
         assert login.status_code == 200
         assert login.json()["role"] == "employee"
         assert "rb_session" in client.cookies
-
-        # 2. The authenticated session can retrieve the donor overview.
         donors = client.get("/api/donors")
         assert donors.status_code == 200
         assert any(donor["id"] == donor_id for donor in donors.json())
-
-        # 3. Employee creates a follow-up case for the active high-risk donor.
         created = client.post(
             "/api/workflow/cases",
             json={"donor_id": donor_id},
@@ -85,13 +79,9 @@ def test_employee_can_complete_donor_follow_up_workflow(monkeypatch) -> None:
         assert case_data["donor_name"] == "Integration Test Donor"
         assert case_data["status"] == "open"
         assert "Prioritér personlig kontakt" in case_data["recommendation"]
-
-        # 4. The case is visible in the workflow overview.
         cases = client.get("/api/workflow/cases")
         assert cases.status_code == 200
         assert any(item["id"] == case_data["id"] for item in cases.json())
-
-        # 5. Employee starts and then closes the case.
         started = client.patch(
             f"/api/workflow/cases/{case_data['id']}",
             json={"status": "in_progress"},
@@ -106,16 +96,12 @@ def test_employee_can_complete_donor_follow_up_workflow(monkeypatch) -> None:
         assert closed.status_code == 200
         assert closed.json()["status"] == "closed"
         assert closed.json()["closed_at"] is not None
-
-        # 6. The completed case remains stored in the database.
         with test_session() as db:
             stored_case = db.scalar(
                 select(WorkflowCase).where(WorkflowCase.id == case_data["id"])
             )
             assert stored_case is not None
             assert stored_case.status == "closed"
-
-        # 7. The employee can log out and the protected API is no longer available.
         logout = client.post("/api/auth/logout")
         assert logout.status_code == 200
         protected = client.get("/api/donors")

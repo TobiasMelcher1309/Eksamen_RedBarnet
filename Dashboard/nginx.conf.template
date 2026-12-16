@@ -4,9 +4,7 @@ server {
     root /usr/share/nginx/html;
     index index.html;
     resolver ${NGINX_RESOLVER} valid=30s ipv6=off;
-
-    # API_UPSTREAM is set at container startup. Locally it is http://api:8000;
-    # in Azure it is the public HTTPS URL of the API Container App.
+    # API_UPSTREAM sættes ved opstart: http://api:8000 lokalt eller API-appens HTTPS-adresse i Azure.
     location /api/ {
         proxy_pass ${API_UPSTREAM};
         proxy_http_version 1.1;

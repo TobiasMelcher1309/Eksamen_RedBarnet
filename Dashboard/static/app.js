@@ -20,7 +20,7 @@
     if (response.status === 503) throw new Error('API-adgangskontrol er ikke konfigureret korrekt i backend.');
     if (!response.ok) {
       let detail = `HTTP ${response.status}`;
-      try { const body = await response.json(); detail = body.detail || detail; } catch (_) { /* no JSON body */ }
+      try { const body = await response.json(); detail = body.detail || detail; } catch (_) {}
       throw new Error(detail);
     }
     return response.json();
@@ -245,5 +245,6 @@
   document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('hidden',p.id!==`panel-${button.dataset.tab}`));}));
   $('predictBtn').addEventListener('click',async()=>{const btn=$('predictBtn');setBusy(btn,true,'Beregner …');$('predictResult').textContent='';try{const result=await request('/api/churn/predictions',{method:'POST'});await loadData();$('predictResult').textContent=`Beregningen er gemt for ${(result.predictions||[]).length} donorer.`;}catch(e){$('predictResult').textContent=e.message;}finally{setBusy(btn,false);}});
   $('trainBtn').addEventListener('click',async()=>{const btn=$('trainBtn');setBusy(btn,true,'Træner …');$('trainResult').textContent='';try{const result=await request('/api/churn/train',{method:'POST'});$('trainResult').innerHTML=`<div class="factor"><span>Træningsdata</span><b>${result.training_records}</b></div><div class="factor"><span>Accuracy / balanced accuracy</span><b>${(result.accuracy*100).toFixed(1)}% / ${(result.balanced_accuracy*100).toFixed(1)}%</b></div><div class="factor"><span>Precision / Recall / Specificity / F1</span><b>${(result.precision*100).toFixed(1)}% / ${(result.recall*100).toFixed(1)}% / ${(result.specificity*100).toFixed(1)}% / ${(result.f1_score*100).toFixed(1)}%</b></div><div class="factor"><span>Forvekslingsmatrix (TN / FP / FN / TP)</span><b>${result.true_negatives} / ${result.false_positives} / ${result.false_negatives} / ${result.true_positives}</b></div><p class="muted"><b>Vigtigste modelvariable</b></p>${(result.feature_importance||[]).slice(0,5).map(f=>`<div class="factor"><span>${escapeHtml(f.feature)}</span><b>${(Number(f.importance)*100).toFixed(1)}%</b></div>`).join('')}<p class="muted">${escapeHtml(result.note||'')}</p>`;}catch(e){$('trainResult').textContent=e.message;}finally{setBusy(btn,false);}});
-  // The browser uses the HttpOnly session cookie; no API key is entered or stored in JavaScript.\n  checkSession();
+  // Browseren bruger en HttpOnly-sessionscookie; JavaScript gemmer ingen API-nøgle.
+  checkSession();
 })();

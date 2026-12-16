@@ -1,9 +1,7 @@
-# Secrets and local environment
 .env
 .env.*
 !.env.example
 
-# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -14,13 +12,11 @@ venv/
 htmlcov/
 coverage.xml
 
-# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Logs
 *.log
 .streamlit/secrets.toml
 .streamlit/credentials.toml

@@ -1,7 +1,6 @@
 FROM nginx:1.27-alpine
 
-# Docker's official Nginx entrypoint expands API_UPSTREAM in this template
-# when the container starts. This keeps one image usable locally and in Azure.
+# Nginx udfylder API_UPSTREAM ved opstart, så samme image virker lokalt og i Azure.
 ENV API_UPSTREAM=http://api:8000
 ENV NGINX_RESOLVER=127.0.0.11
 
