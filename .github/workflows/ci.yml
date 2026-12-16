@@ -1,12 +1,22 @@
-name: CI
+
+name: CI-CD
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
   quality:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -51,3 +61,37 @@ jobs:
           file: ./Dashboard/Dockerfile
           push: false
           tags: red-barnet-dashboard:ci
+
+      - name: Login to Azure
+        if: github.event_name == 'push'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Login to Azure Container Registry
+        if: github.event_name == 'push'
+        run: az acr login --name redbarnetregistry
+
+      - name: Build and push API image
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            redbarnetregistry.azurecr.io/red-barnet-api:latest
+            redbarnetregistry.azurecr.io/red-barnet-api:${{ github.sha }}
+
+      - name: Build and push dashboard image
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dashboard/Dockerfile
+          push: true
+          tags: |
+            redbarnetregistry.azurecr.io/red-barnet-dashboard:latest
+            redbarnetregistry.azurecr.io/red-barnet-dashboard:${{ github.sha }}
